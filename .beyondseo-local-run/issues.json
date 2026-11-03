@@ -1,0 +1,68 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "code": "canonical_elsewhere",
+    "severity": "info",
+    "evidence": "[{\"raw\": \"https://rymthos.dev/\", \"url\": \"https://rymthos.dev/\"}]",
+    "action": "Confirm that consolidation to the target page is intended.",
+    "confidence": "review",
+    "representation": "http"
+  },
+  {
+    "url": "http://localhost:4173/services",
+    "code": "canonical_elsewhere",
+    "severity": "info",
+    "evidence": "[{\"raw\": \"https://rymthos.dev/\", \"url\": \"https://rymthos.dev/\"}]",
+    "action": "Confirm that consolidation to the target page is intended.",
+    "confidence": "review",
+    "representation": "http"
+  },
+  {
+    "url": "http://localhost:4173/",
+    "code": "duplicate_title",
+    "severity": "medium",
+    "confidence": "observed",
+    "evidence": "{\"value\": \"Rymthos Dev — Bespoke Web, Mobile & Cloud Systems Architecture\", \"urls\": [\"http://localhost:4173/\", \"http://localhost:4173/services\"]}",
+    "action": "Review intent and URL variants before changing content or canonicalization."
+  },
+  {
+    "url": "http://localhost:4173/services",
+    "code": "duplicate_title",
+    "severity": "medium",
+    "confidence": "observed",
+    "evidence": "{\"value\": \"Rymthos Dev — Bespoke Web, Mobile & Cloud Systems Architecture\", \"urls\": [\"http://localhost:4173/\", \"http://localhost:4173/services\"]}",
+    "action": "Review intent and URL variants before changing content or canonicalization."
+  },
+  {
+    "url": "http://localhost:4173/",
+    "code": "duplicate_meta_description",
+    "severity": "medium",
+    "confidence": "observed",
+    "evidence": "{\"value\": \"Rymthos Dev is an elite software engineering studio founded by Md. Billal Hossain. We build bespoke web applications, mobile apps (Flutter, React Native, Android Kotlin), and cloud systems engineered to scale and convert.\", \"urls\": [\"http://localhost:4173/\", \"http://localhost:4173/services\"]}",
+    "action": "Review intent and URL variants before changing content or canonicalization."
+  },
+  {
+    "url": "http://localhost:4173/services",
+    "code": "duplicate_meta_description",
+    "severity": "medium",
+    "confidence": "observed",
+    "evidence": "{\"value\": \"Rymthos Dev is an elite software engineering studio founded by Md. Billal Hossain. We build bespoke web applications, mobile apps (Flutter, React Native, Android Kotlin), and cloud systems engineered to scale and convert.\", \"urls\": [\"http://localhost:4173/\", \"http://localhost:4173/services\"]}",
+    "action": "Review intent and URL variants before changing content or canonicalization."
+  },
+  {
+    "url": "http://localhost:4173/",
+    "code": "duplicate_content_sha256",
+    "severity": "medium",
+    "confidence": "observed",
+    "evidence": "{\"value\": \"a5729e15884384f07bf37d19ce20c06e24ac6ac022b0a406df0bbfb06ff22e40\", \"urls\": [\"http://localhost:4173/\", \"http://localhost:4173/services\"]}",
+    "action": "Review intent and URL variants before changing content or canonicalization."
+  },
+  {
+    "url": "http://localhost:4173/services",
+    "code": "duplicate_content_sha256",
+    "severity": "medium",
+    "confidence": "observed",
+    "evidence": "{\"value\": \"a5729e15884384f07bf37d19ce20c06e24ac6ac022b0a406df0bbfb06ff22e40\", \"urls\": [\"http://localhost:4173/\", \"http://localhost:4173/services\"]}",
+    "action": "Review intent and URL variants before changing content or canonicalization."
+  }
+]

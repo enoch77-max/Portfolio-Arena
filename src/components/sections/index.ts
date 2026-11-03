@@ -1,0 +1,9 @@
+export { default as Hero } from './Hero';
+export { default as Work } from './Work';
+export { default as Capabilities } from './Capabilities';
+export { default as Approach } from './Approach';
+export { default as About } from './About';
+export { default as Faq } from './Faq';
+export { default as Pricing } from './Pricing';
+export { default as CtaBand } from './CtaBand';
+export { default as Contact } from './Contact';

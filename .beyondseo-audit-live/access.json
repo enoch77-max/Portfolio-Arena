@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "assessment": "No supported access-denial or challenge signal was observed in this sample. This does not predict larger or later crawls.",
+    "page_access_counts": {
+      "response_received": 9
+    },
+    "remote_denial_or_challenge_pages": 0,
+    "remote_denial_or_challenge_discovery_responses": 0,
+    "http_access_denied_attempts_recorded": 0,
+    "challenge_attempts_recorded": 0,
+    "http_429_attempts_recorded": 0,
+    "http_attempts_recorded": 14,
+    "stop_reasons": [
+      "discovered_frontier_exhausted"
+    ],
+    "browser_restriction_counts": {},
+    "history_note": "Only instrumented HTTP attempts are counted, including recorded browser requests; legacy runs may lack attempt history."
+  },
+  "pages": [
+    {
+      "url": "https://rymthos.dev/",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:14.776306+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/services",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/services",
+          "status": 307,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:19.647175+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        },
+        {
+          "url": "https://rymthos.dev/services/",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:21.482621+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/docs/api",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/docs/api",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:20.148059+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/services/",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/services/",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:24.237552+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/.well-known/api-catalog",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/.well-known/api-catalog",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:24.737735+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/openapi.json",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/api/openapi.json",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:25.237715+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/openapi-lead.json",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/api/openapi-lead.json",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:25.738222+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/openapi-audit.json",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/api/openapi-audit.json",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:29.388129+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/health",
+      "status": 200,
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "robots_decision": null,
+      "withheld_url": "",
+      "http_events": [
+        {
+          "url": "https://rymthos.dev/api/health",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-11-02T14:14:29.892589+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ]
+    }
+  ]
+}

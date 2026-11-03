@@ -1,0 +1,10 @@
+﻿url,depth,source,state,reason
+https://rymthos.dev/,0,seed,done,
+https://rymthos.dev/services,0,sitemap,done,
+https://rymthos.dev/docs/api,0,sitemap,done,
+https://rymthos.dev/services/,1,anchor,done,
+https://rymthos.dev/.well-known/api-catalog,1,anchor,done,
+https://rymthos.dev/api/openapi.json,1,anchor,done,
+https://rymthos.dev/api/openapi-lead.json,1,anchor,done,
+https://rymthos.dev/api/openapi-audit.json,1,anchor,done,
+https://rymthos.dev/api/health,1,anchor,done,

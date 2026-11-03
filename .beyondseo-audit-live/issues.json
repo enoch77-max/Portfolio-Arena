@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://rymthos.dev/services",
+    "code": "canonical_elsewhere",
+    "severity": "info",
+    "evidence": "[{\"raw\": \"https://rymthos.dev/services\", \"url\": \"https://rymthos.dev/services\"}]",
+    "action": "Confirm that consolidation to the target page is intended.",
+    "confidence": "review",
+    "representation": "http"
+  },
+  {
+    "url": "https://rymthos.dev/docs/api",
+    "code": "missing_description",
+    "severity": "low",
+    "evidence": "No nonempty meta description.",
+    "action": "Add a useful page-specific summary where appropriate.",
+    "confidence": "observed",
+    "representation": "http"
+  },
+  {
+    "url": "https://rymthos.dev/docs/api",
+    "code": "canonical_not_declared",
+    "severity": "low",
+    "evidence": "No HTML canonical link.",
+    "action": "Review URL variants; add a canonical when useful. HTTP Link canonicals are not parsed.",
+    "confidence": "review",
+    "representation": "http"
+  },
+  {
+    "url": "https://rymthos.dev/services/",
+    "code": "canonical_elsewhere",
+    "severity": "info",
+    "evidence": "[{\"raw\": \"https://rymthos.dev/services\", \"url\": \"https://rymthos.dev/services\"}]",
+    "action": "Confirm that consolidation to the target page is intended.",
+    "confidence": "review",
+    "representation": "http"
+  },
+  {
+    "url": "https://rymthos.dev/services",
+    "code": "sitemap_url_conflict",
+    "severity": "medium",
+    "confidence": "review",
+    "evidence": "{\"sitemap\": \"https://rymthos.dev/sitemap.xml\", \"status\": 200, \"redirects\": [{\"url\": \"https://rymthos.dev/services\", \"status\": 307, \"location\": \"/services/\", \"target\": \"https://rymthos.dev/services/\"}], \"noindex\": false, \"canonical_elsewhere\": true}",
+    "action": "Compare the captured response with the intended sitemap URL; retain only intended canonical indexable pages and verify in a fresh crawl."
+  },
+  {
+    "url": "https://rymthos.dev/docs/api",
+    "code": "orphan_candidate",
+    "severity": "medium",
+    "confidence": "heuristic",
+    "evidence": "Listed in sitemap; no inbound anchor found in this crawl.",
+    "action": "Verify against the remaining site, rendered links and other URL inventories before calling this a confirmed orphan."
+  }
+]

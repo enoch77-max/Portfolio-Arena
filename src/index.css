@@ -1,0 +1,617 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   RYMTHOS DEV — DESIGN SYSTEM
+   Editorial industrial. Exact palette sampled from the reference design.
+   Hairline structure, one accent, heavy grotesque display type.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   TYPEFACES — all self-hosted, no external requests
+   Inter (variable, latin)          display + UI grotesque
+   Anek Bangla                      Bengali body text
+   JetBrains Mono                   labels, meta, numerals
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'InterVar';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/inter-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'InterVar';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/inter-var-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque — the display face from the reference: stocky, quirky,
+   wide apertures. Used for every heading, the way the reference uses it. */
+@font-face {
+  font-family: 'Bricolage';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/fonts/bricolage-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Archivo (variable width + weight axis) — the display face. The reference
+   headline is a condensed grotesque; Archivo's wdth axis lets one file serve
+   both the tight hero and the normal-width section headings. */
+@font-face {
+  font-family: 'ArchivoVar';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bengali — needed for the Bangla content blocks. */
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLWwrlyis.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8,
+    U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  /* ---- Palette: sampled directly from the reference design ---- */
+  --color-paper: #fafafa; /* page background            */
+  --color-paper-2: #f2f2f2; /* recessed panels            */
+  --color-card: #ffffff; /* raised cards               */
+  --color-ink: #181818; /* primary type + dark blocks */
+  --color-ink-2: #111111; /* deepest block              */
+  --color-line: #ededed; /* hairline on light          */
+  --color-line-2: #dcdcdc; /* stronger hairline          */
+  --color-line-3: #c9c9c9; /* card borders               */
+  --color-mut: #717171; /* secondary type             */
+  --color-mut-2: #a0a0a0; /* tertiary type              */
+  /* The single accent. 4.6:1 on paper for text, white passes on fill. */
+  --color-red: #e33225;
+  --color-red-ink: #b7271b; /* pressed / hover depth      */
+  --color-lime: #1d4a40; /* deep green, used sparingly */
+
+  /* ---- Type ---- */
+  --font-body: 'InterVar', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage', 'ArchivoVar', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-bangla: 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------ Sticker kit --------------------------------
+   The reference's core devices: hard ink outlines, offset shadows that read as
+   a printed sticker, pill badges, saturated slabs. */
+.stick {
+  border: 2px solid var(--color-ink);
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+.stick-lg {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 9px 9px 0 0 var(--color-ink);
+}
+.stick-red {
+  border: 2px solid var(--color-ink);
+  box-shadow: 5px 5px 0 0 var(--color-red);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  padding: 0.3rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pill-red {
+  background: var(--color-red);
+  color: #fff;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+.pill-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 3px 3px 0 0 var(--color-red);
+}
+.pill-paper {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+/* ---------------------------------- Base ---------------------------------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body,
+#root {
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #fafafa;
+  color: #181818;
+  font-feature-settings: 'cv11' 1, 'ss01' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #e33225;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #e33225;
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f2f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c9c9;
+  border: 3px solid #f2f2f2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #181818;
+}
+
+/* ------------------------------- Typography ------------------------------- */
+
+/* Display: heavy, very tight. The reference sets headings in a condensed
+   grotesque at 800 with around -0.04em tracking. */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+/* Section headings: one clear step down from the hero. */
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+}
+
+/* Card / row headings. */
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: var(--color-mut);
+  text-wrap: pretty;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+}
+
+/* The mono eyebrow: 11px, wide tracking, uppercase. Used for every label. */
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.25;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.t-bangla {
+  font-family: var(--font-bangla);
+  line-height: 1.7;
+}
+
+/* --------------------------- Section furniture ---------------------------- */
+
+/* The signature structure of the reference: a mono index + label on the left,
+   a mono qualifier on the right, then a full hairline beneath. */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+/* Section index, set as a sticker pill — the reference badges every label. */
+.sec-head__left {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  font-weight: 600;
+  background: var(--color-red);
+  color: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+  white-space: nowrap;
+}
+.sec-head__right {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-mut-2);
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .sec-head__right {
+    display: none;
+  }
+}
+
+/* Section shell. Measured off the reference: content occupies ~92% of the
+   viewport, so at 1440 this resolves to ~1328px of usable width. */
+.shell {
+  width: 100%;
+  max-width: 1408px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 1.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+.sec {
+  padding-block: 5rem;
+}
+@media (min-width: 1024px) {
+  .sec {
+    padding-block: 7.5rem;
+  }
+}
+
+/* Dark block — the reference alternates full-bleed ink bands. */
+.band-ink {
+  background: #181818;
+  color: #fafafa;
+}
+.band-ink .sec-head {
+  border-bottom-color: rgba(250, 250, 250, 0.16);
+}
+.band-ink .sec-head__right {
+  color: rgba(250, 250, 250, 0.42);
+}
+/* On the ink band the pill flips to paper so its outline reads. */
+.band-ink .sec-head__left {
+  border-color: var(--color-paper);
+  box-shadow: 3px 3px 0 0 var(--color-paper);
+}
+.band-ink .t-body {
+  color: rgba(250, 250, 250, 0.62);
+}
+
+/* ------------------------------- Components ------------------------------- */
+
+/* Primary CTA: red fill, hard ink offset shadow, arrow in a white block. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--color-red);
+  color: #fff;
+  padding: 0.95rem 0.95rem 0.95rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 0 var(--color-ink);
+  background: var(--color-red-ink);
+}
+.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+.btn-primary__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: #fff;
+  color: var(--color-ink);
+  flex-shrink: 0;
+}
+
+/* Secondary CTA: text with a rule under it, matching the reference. */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--color-ink);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn-ghost:hover {
+  color: var(--color-red);
+  border-color: var(--color-red);
+}
+.btn-ghost--paper {
+  color: #fafafa;
+  border-color: rgba(250, 250, 250, 0.5);
+}
+.btn-ghost--paper:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Solid ink button. */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: 5px 5px 0 0 rgba(250, 250, 250, 0.85);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.2s ease;
+}
+.btn-ink:hover {
+  background: #000;
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 0 rgba(250, 250, 250, 0.85);
+}
+
+/* Bordered surface card. */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-3);
+}
+.card-lift {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+  transform: translate(-2px, -2px);
+}
+
+/* Row that reveals detail on hover/expand. */
+.row-line {
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.25s ease;
+}
+
+/* Inline link. */
+.link-red {
+  color: var(--color-red);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.link-red:hover {
+  border-bottom-color: var(--color-red);
+}
+
+/* Hairline rule used between stacked blocks. */
+.hr {
+  height: 1px;
+  background: var(--color-line);
+  border: 0;
+}
+
+/* Small caps meta chip. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-line-2);
+  color: var(--color-mut);
+}
+
+/* Dot marker used in lists (matches the reference's check list). */
+.mark::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.6rem;
+  border-left: 1.5px solid var(--color-red);
+  border-bottom: 1.5px solid var(--color-red);
+  transform: rotate(-45deg) translateY(-2px);
+  flex-shrink: 0;
+}
+
+/* --------------------------------- Motion --------------------------------- */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes clipUp {
+  from {
+    transform: translateY(102%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.clip-mask {
+  overflow: hidden;
+  /* No `display` here on purpose: an unlayered rule would outrank Tailwind's
+     `block` utility and collapse the stacked hero lines into one. */
+}
+.clip-line {
+  display: inline-block;
+  animation: clipUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spinSlow 22s linear infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.pulse-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .clip-line,
+  .rise {
+    animation: none !important;
+  }
+}
+
+@media print {
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The hero lede: centred, but never so wide the line breaks read as a slab. */
+.hero-lede {
+  max-width: 62ch;
+  text-wrap: balance;
+}

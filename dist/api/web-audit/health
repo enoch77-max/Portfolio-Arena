@@ -1,0 +1,5 @@
+{
+  "status": "ok",
+  "healthy": true,
+  "service": "web-audit"
+}

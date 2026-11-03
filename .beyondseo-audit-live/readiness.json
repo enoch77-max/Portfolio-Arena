@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-02T14:14:32.782786+00:00",
+  "seed": "https://rymthos.dev/",
+  "coverage_limited": true,
+  "sitemap_urls_observed": 3,
+  "sitemap_fetch_failures": 2,
+  "pages": [
+    {
+      "url": "https://rymthos.dev/",
+      "final_url": "https://rymthos.dev/",
+      "representation": "http",
+      "status": 200,
+      "main_words": 1479,
+      "body_words": 1516,
+      "in_observed_sitemap": true,
+      "schema_types": [
+        "Answer",
+        "FAQPage",
+        "Offer",
+        "OfferCatalog",
+        "Organization",
+        "Person",
+        "ProfessionalService",
+        "Question",
+        "Service",
+        "WebSite"
+      ],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": []
+    },
+    {
+      "url": "https://rymthos.dev/services",
+      "final_url": "https://rymthos.dev/services/",
+      "representation": "http",
+      "status": 200,
+      "main_words": 1631,
+      "body_words": 1668,
+      "in_observed_sitemap": true,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ItemList",
+        "ListItem",
+        "Offer",
+        "OfferCatalog",
+        "Organization",
+        "Person",
+        "ProfessionalService",
+        "Service",
+        "WebPage"
+      ],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": true,
+        "indexability_candidate": false,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": true,
+        "indexability_candidate": false,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": []
+    },
+    {
+      "url": "https://rymthos.dev/docs/api",
+      "final_url": "https://rymthos.dev/docs/api",
+      "representation": "http",
+      "status": 200,
+      "main_words": 133,
+      "body_words": 133,
+      "in_observed_sitemap": true,
+      "schema_types": [],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": [
+        {
+          "code": "schema_review",
+          "observation": "No JSON-LD or microdata types were observed.",
+          "why_it_matters": "Structured data may clarify real entities, but its absence does not establish an AI visibility problem.",
+          "next_step": "Review relevant markup for this page; add only types and facts it actually supports."
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/services/",
+      "final_url": "https://rymthos.dev/services/",
+      "representation": "http",
+      "status": 200,
+      "main_words": 1631,
+      "body_words": 1668,
+      "in_observed_sitemap": false,
+      "schema_types": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ItemList",
+        "ListItem",
+        "Offer",
+        "OfferCatalog",
+        "Organization",
+        "Person",
+        "ProfessionalService",
+        "Service",
+        "WebPage"
+      ],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": true,
+        "indexability_candidate": false,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": true,
+        "indexability_candidate": false,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": []
+    },
+    {
+      "url": "https://rymthos.dev/.well-known/api-catalog",
+      "final_url": "https://rymthos.dev/.well-known/api-catalog",
+      "representation": "http",
+      "status": 200,
+      "main_words": 0,
+      "body_words": 0,
+      "in_observed_sitemap": false,
+      "schema_types": [],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": [
+        {
+          "code": "access_incomplete",
+          "observation": "We did not capture usable page content.",
+          "why_it_matters": "We cannot assess an unread page's answers or trust signals.",
+          "next_step": "Check access.json and the response, then repeat this page when access is available."
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/openapi.json",
+      "final_url": "https://rymthos.dev/api/openapi.json",
+      "representation": "http",
+      "status": 200,
+      "main_words": 0,
+      "body_words": 0,
+      "in_observed_sitemap": false,
+      "schema_types": [],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": [
+        {
+          "code": "access_incomplete",
+          "observation": "We did not capture usable page content.",
+          "why_it_matters": "We cannot assess an unread page's answers or trust signals.",
+          "next_step": "Check access.json and the response, then repeat this page when access is available."
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/openapi-lead.json",
+      "final_url": "https://rymthos.dev/api/openapi-lead.json",
+      "representation": "http",
+      "status": 200,
+      "main_words": 0,
+      "body_words": 0,
+      "in_observed_sitemap": false,
+      "schema_types": [],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": [
+        {
+          "code": "access_incomplete",
+          "observation": "We did not capture usable page content.",
+          "why_it_matters": "We cannot assess an unread page's answers or trust signals.",
+          "next_step": "Check access.json and the response, then repeat this page when access is available."
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/openapi-audit.json",
+      "final_url": "https://rymthos.dev/api/openapi-audit.json",
+      "representation": "http",
+      "status": 200,
+      "main_words": 0,
+      "body_words": 0,
+      "in_observed_sitemap": false,
+      "schema_types": [],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": [
+        {
+          "code": "access_incomplete",
+          "observation": "We did not capture usable page content.",
+          "why_it_matters": "We cannot assess an unread page's answers or trust signals.",
+          "next_step": "Check access.json and the response, then repeat this page when access is available."
+        }
+      ]
+    },
+    {
+      "url": "https://rymthos.dev/api/health",
+      "final_url": "https://rymthos.dev/api/health",
+      "representation": "http",
+      "status": 200,
+      "main_words": 0,
+      "body_words": 0,
+      "in_observed_sitemap": false,
+      "schema_types": [],
+      "microdata_types": [],
+      "schema_errors": [],
+      "robots_path_permissions": {
+        "Googlebot": true,
+        "Bingbot": true
+      },
+      "snippet_controls_to_review": [],
+      "index_signals_http": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "index_signals_selected": {
+        "googlebot_noindex_observed": false,
+        "generic_meta": [],
+        "googlebot_meta": [],
+        "x_robots_tag": "",
+        "canonical_elsewhere": false,
+        "indexability_candidate": true,
+        "indexing_status": "not_verified",
+        "note": "Candidate only: search-engine robots policy, rendering and actual indexing require separate evidence."
+      },
+      "observations": [
+        {
+          "code": "access_incomplete",
+          "observation": "We did not capture usable page content.",
+          "why_it_matters": "We cannot assess an unread page's answers or trust signals.",
+          "next_step": "Check access.json and the response, then repeat this page when access is available."
+        }
+      ]
+    }
+  ],
+  "not_measured": [
+    "actual indexing",
+    "AI answer inclusion",
+    "competitor rankings",
+    "independent reputation",
+    "schema semantic validity"
+  ],
+  "interpretation": "These are access, text and markup observations. They do not measure an engine's trust, indexing or citations."
+}

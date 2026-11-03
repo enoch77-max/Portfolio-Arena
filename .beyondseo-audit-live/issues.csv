@@ -1,0 +1,7 @@
+﻿url,code,severity,confidence,evidence,action
+https://rymthos.dev/services,canonical_elsewhere,info,review,"[{""raw"": ""https://rymthos.dev/services"", ""url"": ""https://rymthos.dev/services""}]",Confirm that consolidation to the target page is intended.
+https://rymthos.dev/docs/api,missing_description,low,observed,No nonempty meta description.,Add a useful page-specific summary where appropriate.
+https://rymthos.dev/docs/api,canonical_not_declared,low,review,No HTML canonical link.,Review URL variants; add a canonical when useful. HTTP Link canonicals are not parsed.
+https://rymthos.dev/services/,canonical_elsewhere,info,review,"[{""raw"": ""https://rymthos.dev/services"", ""url"": ""https://rymthos.dev/services""}]",Confirm that consolidation to the target page is intended.
+https://rymthos.dev/services,sitemap_url_conflict,medium,review,"{""sitemap"": ""https://rymthos.dev/sitemap.xml"", ""status"": 200, ""redirects"": [{""url"": ""https://rymthos.dev/services"", ""status"": 307, ""location"": ""/services/"", ""target"": ""https://rymthos.dev/services/""}], ""noindex"": false, ""canonical_elsewhere"": true}",Compare the captured response with the intended sitemap URL; retain only intended canonical indexable pages and verify in a fresh crawl.
+https://rymthos.dev/docs/api,orphan_candidate,medium,heuristic,Listed in sitemap; no inbound anchor found in this crawl.,"Verify against the remaining site, rendered links and other URL inventories before calling this a confirmed orphan."

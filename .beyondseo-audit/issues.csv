@@ -1,0 +1,3 @@
+﻿url,code,severity,confidence,evidence,action
+https://rymthos.dev/,capture_incomplete,medium,observed,Possible JavaScript shell; rendered content has not been established.,"Inspect access and browser evidence, then recapture this URL before assessing missing content."
+https://rymthos.dev/,possible_js_shell,medium,heuristic,0 extracted words and 2 scripts.,Compare raw HTML with locally rendered HTML before diagnosing a rendering issue.

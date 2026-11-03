@@ -1,0 +1,79 @@
+{
+  "fetches": [
+    {
+      "url": "http://localhost:4173/sitemap.xml",
+      "status": 200,
+      "error": "",
+      "fetched_at": "2026-10-03T21:06:03.708384+00:00",
+      "sha256": "83ebfe34a7d1dabe6af1d8fde8b98d3b5f52eeb861e6c2e4008167dd0465a540",
+      "redirects": [],
+      "entries": 6,
+      "http_events": [
+        {
+          "url": "http://localhost:4173/sitemap.xml",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-10-03T21:06:03.709381+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ],
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      },
+      "kind": "urlset",
+      "xml_path": "sitemap-evidence/131e3153c3633565fc658236f6933a30f54d75d555a6e82d3980bc2761efedd2.xml"
+    },
+    {
+      "url": "http://localhost:4173/sitemap_index.xml",
+      "status": 200,
+      "error": "Sitemap DTD/entities are not supported",
+      "fetched_at": "2026-10-03T21:06:03.723864+00:00",
+      "sha256": "02e15c7d516642b9916a89656da2ebb107088fe2329306bd674147cefb125f6f",
+      "redirects": [],
+      "entries": 0,
+      "http_events": [
+        {
+          "url": "http://localhost:4173/sitemap_index.xml",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-10-03T21:06:04.208604+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ],
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      }
+    },
+    {
+      "url": "http://localhost:4173/wp-sitemap.xml",
+      "status": 200,
+      "error": "Sitemap DTD/entities are not supported",
+      "fetched_at": "2026-10-03T21:06:04.325225+00:00",
+      "sha256": "02e15c7d516642b9916a89656da2ebb107088fe2329306bd674147cefb125f6f",
+      "redirects": [],
+      "entries": 0,
+      "http_events": [
+        {
+          "url": "http://localhost:4173/wp-sitemap.xml",
+          "status": 200,
+          "error": "",
+          "fetched_at": "2026-10-03T21:06:04.700572+00:00",
+          "retry_after": null,
+          "challenge_detected": false
+        }
+      ],
+      "access": {
+        "code": "response_received",
+        "confidence": "observed",
+        "evidence": "HTTP 200 received; no supported denial/challenge marker detected."
+      }
+    }
+  ],
+  "urls": []
+}

@@ -1,0 +1,17 @@
+name: Keep Supabase Active
+
+on:
+  schedule:
+    # Runs every 2 days at 08:00 UTC
+    - cron: '0 8 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send keep-alive query to Supabase Database
+        run: |
+          curl -f -s -X GET "https://${{ secrets.VITE_SUPABASE_PROJECT_REF || 'your-project-ref' }}.supabase.co/rest/v1/app_release_tracks?select=id&limit=1" \
+            -H "apikey: ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.VITE_SUPABASE_ANON_KEY }}"

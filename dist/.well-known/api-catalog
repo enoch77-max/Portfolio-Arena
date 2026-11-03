@@ -1,0 +1,81 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://rymthos.dev/api",
+      "service-desc": [
+        {
+          "href": "https://rymthos.dev/api/openapi.json",
+          "type": "application/json",
+          "title": "OpenAPI 3.1 Specification for Rymthos Dev Studio APIs"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://rymthos.dev/docs/api",
+          "type": "text/html",
+          "title": "Rymthos Dev API Documentation"
+        },
+        {
+          "href": "https://rymthos.dev/llms-full.txt",
+          "type": "text/plain",
+          "title": "Comprehensive Agent & Machine Context Document"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://rymthos.dev/api/health",
+          "type": "application/json",
+          "title": "Studio API Health and Operational Status"
+        }
+      ]
+    },
+    {
+      "anchor": "https://rymthos.dev/api/lead-pipeline",
+      "service-desc": [
+        {
+          "href": "https://rymthos.dev/api/openapi-lead.json",
+          "type": "application/json",
+          "title": "Lead Intake & AI Project Triage API Specification"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://rymthos.dev/docs/lead-pipeline",
+          "type": "text/html",
+          "title": "Lead Intake Pipeline Guide & Schema"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://rymthos.dev/api/lead-pipeline/health",
+          "type": "application/json",
+          "title": "Lead Pipeline Edge Function Health"
+        }
+      ]
+    },
+    {
+      "anchor": "https://rymthos.dev/api/web-audit",
+      "service-desc": [
+        {
+          "href": "https://rymthos.dev/api/openapi-audit.json",
+          "type": "application/json",
+          "title": "Web Diagnostic & UI/UX Audit API Specification"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://rymthos.dev/docs/web-audit",
+          "type": "text/html",
+          "title": "Web Audit Diagnostic Engine Documentation"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://rymthos.dev/api/web-audit/health",
+          "type": "application/json",
+          "title": "Web Audit Edge Function Health"
+        }
+      ]
+    }
+  ]
+}

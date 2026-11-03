@@ -1,0 +1,53 @@
+{
+  "_client-C330Y5h8.js": {
+    "file": "assets/client-C330Y5h8.js",
+    "name": "client",
+    "isDynamicEntry": true,
+    "imports": [
+      "_react-vendor-40EjIKYY.js"
+    ]
+  },
+  "_icons-BTVWtzs-.js": {
+    "file": "assets/icons-BTVWtzs-.js",
+    "name": "icons",
+    "imports": [
+      "_react-vendor-40EjIKYY.js"
+    ]
+  },
+  "_motion-CKu_vZBl.js": {
+    "file": "assets/motion-CKu_vZBl.js",
+    "name": "motion",
+    "imports": [
+      "_react-vendor-40EjIKYY.js"
+    ]
+  },
+  "_react-vendor-40EjIKYY.js": {
+    "file": "assets/react-vendor-40EjIKYY.js",
+    "name": "react-vendor"
+  },
+  "index.html": {
+    "file": "assets/app-D89vujQp.js",
+    "name": "app",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_motion-CKu_vZBl.js",
+      "_react-vendor-40EjIKYY.js",
+      "_icons-BTVWtzs-.js"
+    ],
+    "dynamicImports": [
+      "_client-C330Y5h8.js",
+      "_client-C330Y5h8.js"
+    ],
+    "css": [
+      "assets/app-DQmZB4aN.css"
+    ],
+    "assets": [
+      "assets/salah-companion-preview-8-1yoEdD.webp"
+    ]
+  },
+  "src/assets/salah-companion-preview.webp": {
+    "file": "assets/salah-companion-preview-8-1yoEdD.webp",
+    "src": "src/assets/salah-companion-preview.webp"
+  }
+}

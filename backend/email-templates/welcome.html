@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rymthos Dev — Intake Confirmation</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background: #f4f4f0;
+      font-family: 'Instrument Sans', Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    "
+  >
+    <div style="max-width: 580px; margin: 32px auto; padding: 0 14px">
+      <!-- Top Header Brand Block -->
+      <table
+        width="100%"
+        cellpadding="0"
+        cellspacing="0"
+        style="background: #101013; border-collapse: collapse"
+      >
+        <tr>
+          <td style="padding: 22px 28px">
+            <span style="color: #f4f4f0; font-weight: 800; letter-spacing: 2px; font-size: 18px"
+              >RYMTHOS</span
+            >
+            <span
+              style="
+                color: #ff4d1c;
+                font-weight: 800;
+                font-size: 10px;
+                vertical-align: top;
+                margin-left: 2px;
+              "
+              >&reg;DEV</span
+            >
+            <span
+              style="
+                float: right;
+                width: 14px;
+                height: 14px;
+                background: #ff4d1c;
+                display: inline-block;
+              "
+            ></span>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Main White Card Container with Brutalist Ink Stroke -->
+      <div
+        style="
+          background: #ffffff;
+          border: 2px solid #101013;
+          border-top: 0;
+          padding: 36px 28px;
+          box-shadow: 6px 6px 0 #101013;
+        "
+      >
+        <div
+          style="
+            color: #ff4d1c;
+            font-family: monospace, Courier;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 700;
+          "
+        >
+          PROJECT INTAKE RECEIVED &middot; {{PROJECT_TYPE}}
+        </div>
+
+        <h1
+          style="
+            margin: 0 0 16px;
+            color: #101013;
+            font-size: 26px;
+            line-height: 1.15;
+            font-weight: 800;
+          "
+        >
+          Thanks, {{FIRST_NAME}} — your vision just landed on our desk.
+        </h1>
+
+        <p style="color: #4a4a46; font-size: 15px; line-height: 1.65; margin: 0 0 24px">
+          {{AI_PERSONALIZED_MESSAGE}}
+        </p>
+
+        <!-- 3-Step Process Table -->
+        <table
+          width="100%"
+          cellpadding="0"
+          cellspacing="0"
+          style="margin-bottom: 24px; border-top: 1px solid #e2e1d9"
+        >
+          <tr>
+            <td style="padding: 14px 0; width: 44px; vertical-align: top">
+              <span
+                style="
+                  background: #101013;
+                  color: #b8e62e;
+                  font-weight: 800;
+                  font-size: 11px;
+                  padding: 4px 8px;
+                  font-family: monospace;
+                "
+                >01</span
+              >
+            </td>
+            <td style="padding: 14px 0">
+              <div style="color: #101013; font-weight: 700; font-size: 14px">
+                Human Review Today
+              </div>
+              <div style="color: #777; font-size: 13px; line-height: 1.45; margin-top: 2px">
+                No auto-filing bots — every word is read by principal engineer Md. Billal Hossain.
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 14px 0; width: 44px; vertical-align: top">
+              <span
+                style="
+                  background: #ff4d1c;
+                  color: #ffffff;
+                  font-weight: 800;
+                  font-size: 11px;
+                  padding: 4px 8px;
+                  font-family: monospace;
+                "
+                >02</span
+              >
+            </td>
+            <td style="padding: 14px 0">
+              <div style="color: #101013; font-weight: 700; font-size: 14px">
+                Tailored Proposal Within 24h
+              </div>
+              <div style="color: #777; font-size: 13px; line-height: 1.45; margin-top: 2px">
+                A direct reply with architecture breakdown, sprint timeline, and a clear fixed
+                quote.
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 14px 0; width: 44px; vertical-align: top">
+              <span
+                style="
+                  background: #101013;
+                  color: #ffffff;
+                  font-weight: 800;
+                  font-size: 11px;
+                  padding: 4px 8px;
+                  font-family: monospace;
+                "
+                >03</span
+              >
+            </td>
+            <td style="padding: 14px 0">
+              <div style="color: #101013; font-weight: 700; font-size: 14px">
+                Zero Pressure Strategy Call
+              </div>
+              <div style="color: #777; font-size: 13px; line-height: 1.45; margin-top: 2px">
+                Free 30-minute scoping call whenever you are ready. No deposit required to talk.
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Guarantee Ribbon -->
+        <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px">
+          <tr>
+            <td style="background: #101013; padding: 16px 20px">
+              <span
+                style="
+                  color: #b8e62e;
+                  font-family: monospace;
+                  font-size: 10px;
+                  letter-spacing: 2px;
+                  font-weight: 700;
+                "
+                >THE RYMTHOS GUARANTEE &mdash;
+              </span>
+              <span style="color: #f4f4f0; font-size: 12px"
+                >30 days of free post-launch fixes. You own 100% of the source code.</span
+              >
+            </td>
+          </tr>
+        </table>
+
+        <!-- Sign-off & Direct Links -->
+        <div style="border-top: 1px solid #e2e1d9; padding-top: 20px">
+          <div style="font-size: 18px; font-style: italic; font-weight: 700; color: #101013">
+            Md. Billal Hossain
+          </div>
+          <div style="color: #888; font-size: 12px; margin-top: 2px">
+            Founder &amp; Principal Engineer, Rymthos Dev
+          </div>
+          <div style="margin-top: 14px; font-size: 13px">
+            <a
+              href="https://wa.me/8801400788738"
+              style="color: #ff4d1c; text-decoration: none; font-weight: bold; margin-right: 16px"
+              >WhatsApp (+880 1400 788 738) &rarr;</a
+            >
+            <a
+              href="tel:+966571876846"
+              style="color: #ff4d1c; text-decoration: none; font-weight: bold; margin-right: 16px"
+              >Direct Call (+966 57 187 6846) &rarr;</a
+            >
+            <a
+              href="mailto:contact@rymthos.dev"
+              style="color: #ff4d1c; text-decoration: none; font-weight: bold"
+              >contact@rymthos.dev &rarr;</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
