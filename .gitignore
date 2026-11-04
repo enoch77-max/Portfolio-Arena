@@ -28,3 +28,8 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Single-file preview temp output
+.preview-build/
+
+AGENTS.md

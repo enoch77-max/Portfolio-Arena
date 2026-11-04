@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
 import type { LegalDoc } from '../../types';
 
@@ -27,7 +28,7 @@ const TERMS: Section[] = [
   {
     t: '3. Payments',
     bullets: [
-      'Standard terms: 50% to begin, 50% at launch. Larger projects may use milestones instead.',
+      'Standard terms: 50% to begin, 50% after preview approval and before final handover. Larger projects may use milestones instead.',
       'Deposits are non-refundable once work has started, because that time is reserved for you.',
       'Care plans are billed monthly (or yearly) in advance. Unpaid invoices suspend service after 7 days\u2019 notice; we never delete your data for non-payment.',
       'Add-on features and On-Demand work are invoiced per their quoted price \u2014 no hidden line items.',
@@ -39,7 +40,7 @@ const TERMS: Section[] = [
       'Care plans keep your existing product healthy. They are not a bucket of free development.',
     ],
     bullets: [
-      'Essential & Growth cover monitoring, backups, security patches, domain/hosting management, and bug fixes for what we built.',
+      'Shield & Growth cover monitoring, backups, security patches, domain/hosting management, and bug fixes for what we built.',
       'Growth adds up to 2 hours/month of small changes (text, images, settings). Unused hours don\u2019t roll over.',
       'New features, redesigns, big version upgrades, and product management are On-Demand work \u2014 scoped and priced before any work begins.',
       'Fixing damage caused by third parties (another developer\u2019s edits, a hacked password you shared) is On-Demand work.',
@@ -168,8 +169,16 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
   const title = doc === 'terms' ? 'Terms & Conditions' : 'Privacy Policy';
   const Icon = doc === 'terms' ? FileText : ShieldCheck;
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-[85] overflow-y-auto bg-paper text-ink">
+    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[200] overflow-y-auto bg-paper text-ink">
       <div className="sticky top-0 z-10 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 lg:px-8">
           <button

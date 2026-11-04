@@ -34,17 +34,17 @@ export default function Footer({
     <footer className="border-t border-line bg-paper">
       <div className="shell">
         <div className="flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-baseline gap-0.5">
+          <a href="#home" onClick={go('#home')} className="flex items-baseline gap-0.5">
             <span className="font-display text-[1.15rem] leading-none font-extrabold tracking-[-0.045em] text-ink">
               RYMTHOS
             </span>
             <span className="mt-[1px] font-mono text-[9px] leading-none tracking-[0.08em] text-mut">
               ®DEV
             </span>
-          </div>
+          </a>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span className="t-label text-mut-2">© 2026 Rymthos Dev</span>
+            <span className="t-label text-mut-2">© {new Date().getFullYear()} Rymthos Dev</span>
             <a
               href="https://github.com/enoch77-max"
               target="_blank"
@@ -96,8 +96,11 @@ export default function Footer({
           <a href="#pricing" onClick={go('#pricing')} className="t-label text-mut-2 transition-colors hover:text-ink">
             Pricing
           </a>
-          <a href="#care" onClick={go('#care')} className="t-label text-mut-2 transition-colors hover:text-ink">
-            Care plans
+          <a href="#calculator" onClick={go('#calculator')} className="t-label text-mut-2 transition-colors hover:text-ink">
+            Calculator
+          </a>
+          <a href="#faq" onClick={go('#faq')} className="t-label text-mut-2 transition-colors hover:text-ink">
+            FAQ
           </a>
           <button onClick={() => onOpenLegal('terms')} className="t-label text-mut-2 transition-colors hover:text-ink">
             Terms

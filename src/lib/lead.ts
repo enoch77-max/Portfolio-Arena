@@ -18,8 +18,7 @@ export const EMAIL = 'contact@rymthos.dev';
 // Backend endpoints pointing to Supabase Edge Functions.
 // Can also be overridden at build time via VITE_LEAD_API and VITE_AUDIT_API env vars.
 export const API_ENDPOINT: string =
-  import.meta.env.VITE_LEAD_API ||
-  'https://your-project-ref.supabase.co/functions/v1/lead-pipeline';
+  import.meta.env.VITE_LEAD_API || '';
 export const AUDIT_ENDPOINT: string =
   import.meta.env.VITE_AUDIT_API ||
   'https://your-project-ref.supabase.co/functions/v1/web-audit';

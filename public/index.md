@@ -1,140 +1,72 @@
 ---
-title: Rymthos Dev — Premium Web & Mobile Development
-description: Custom websites, mobile apps, e-commerce, and AI integrations. Built by Md. Billal Hossain. Secure, fast, and engineered to convert.
-image: https://i.postimg.cc/7LmBHj90/Man-wearing-structured-coat-2K-202608122133-1.jpg
+title: Rymthos Dev — Websites, Apps & Practical AI Workflows
+description: Rymthos Dev builds focused websites, apps, online stores, and practical AI workflows with clear scope, milestone billing, and full code ownership.
+image: https://rymthos.dev/og-image.jpg
 url: https://rymthos.dev/
 ---
 
 # Rymthos Dev — We Build Software That Delivers
 
-Rymthos Dev is an international digital production studio founded by **Md. Billal Hossain**. We build bespoke websites, full-stack backends, and mobile apps in Flutter, React Native, and Android Kotlin — engineered from scratch to convert.
+An independent digital product and AI automation studio founded by **Md. Billal Hossain**. The studio plans, designs, and builds custom websites, AI assistants and workflow automations, e-commerce storefronts, and cross-platform mobile apps. Each project has a written scope, a reviewable staging link, and a documented handover.
 
-We reject bloated templates, unneeded libraries, and generic AI-generated code. Every client system is handcrafted, security-hardened, and optimized for sub-second performance.
-
----
-
-## Key Highlights & Performance Benchmarks
-
-- **Sub-Second First Contentful Paint**: Real-world load times under 1.2 seconds with 95+ Google PageSpeed scores.
-- **Strict Row-Level Security (RLS)**: PostgreSQL databases isolated at the engine level with zero public data exposure.
-- **Offline-First Mobile Architecture**: 60fps applications with SQLite caching that open instantly without network lag.
-- **Global & Local Checkout Rails**: Support for Stripe, PayPal, Apple Pay, Google Pay, plus Bangladeshi local payment rails (bKash, Nagad, Rocket) with zero third-party platform cuts.
-- **100% Intellectual Property Ownership**: Full source code, deployment scripts, and database migrations transferred to the client upon completion.
+Modern development tools and AI-assisted workflows keep delivery efficient. Clients work with the studio throughout the project, without agency hand-offs or surprise hourly billing. Specialist collaborators can join when the agreed scope calls for them.
 
 ---
 
-## Core Services
+## Why Clients Choose the Studio
 
-### 1. Custom Web Applications & Brand Hubs
+- **Direct Studio Communication**: One accountable team manages communication from the first scope discussion through launch handover.
+- **50/50 Milestone Protection**: 50% starts your build sprint; the remaining 50% is paid only after you review and approve the working product on a live staging link.
+- **Practical AI Integration**: Ready-to-use AI chatbots, knowledge assistants, voice receptionists, lead qualification pipelines, and content/catalog automation powered by OpenAI, Claude, ElevenLabs, Vapi, and n8n.
+- **Global & Local Payment Rails**: Support for Stripe, PayPal, Apple Pay, and Google Pay alongside Bangladeshi payment gateways (bKash, Nagad, Rocket, SSLCommerz).
+- **100% Code & Asset Ownership**: Full Git repository, deployment configuration, and provider credentials handed over to your accounts upon completion.
 
-- **Starting Price**: $179 USD / ৳19,990 BDT
-- **Timeline**: 7–14 days
-- **Technology Stack**: React 19, Next.js, TypeScript, Tailwind CSS, Vite
-- **Deliverables**: Sub-second page loads, responsive mobile-first UI, semantic SEO structure, and clean Git repository.
+---
 
-### 2. Headless E-Commerce & Storefronts
+## Core Services & Starting Packages
 
-- **Starting Price**: $449 USD / ৳49,990 BDT
-- **Timeline**: 10–14 days
-- **Technology Stack**: Next.js, PostgreSQL, Stripe, Redis, Tailwind CSS
-- **Deliverables**: Tokenized sub-second checkout, merchant sales dashboard, automated PDF invoicing, and real-time inventory synchronization.
+### 1. Custom Websites & Brand Hubs (SVC-01)
+- **Starting Price**: $180 USD / ৳20,000 BDT
+- **Timeline**: 5–10 days
+- **Technology Stack**: React 19, Next.js, TypeScript, Tailwind CSS
+- **Deliverables**: Custom responsive design, conversion-focused layout, lead capture forms, on-page SEO metadata, and full source code handover.
 
-### 3. Cloud Restaurant & Retail POS + Auto-Token Kit
+### 2. AI Chatbots, Knowledge Assistants & Support Agents (SVC-02)
+- **Starting Price**: $200 USD / ৳23,000 BDT
+- **Timeline**: 4–7 days
+- **Technology Stack**: OpenAI, Claude, Supabase Vector, WhatsApp / Website Widget
+- **Deliverables**: Custom AI assistant trained on your FAQs, documents, and pricing; 24/7 instant visitor Q&A; lead capture and seamless human handoff to WhatsApp or email.
 
-- **Starting Price**: $499 USD / ৳54,990 BDT
-- **Timeline**: 7–12 days
-- **Technology Stack**: Next.js / PWA, WebSockets, Supabase Realtime, ESC/POS, WebBluetooth
-- **Deliverables**: Mobile waiter web app, cashier counter POS, plug-and-play thermal printer bridge, and 5-minute self-setup guide.
+### 3. AI Workflow, Lead & Content Automation (SVC-03)
+- **Starting Price**: $250 USD / ৳28,000 BDT
+- **Timeline**: 5–10 days
+- **Technology Stack**: n8n, Make, OpenAI / Claude APIs, Google Sheets, Notion, Telegram, CRM Webhooks
+- **Deliverables**: Automated inbound lead qualification, instant Telegram/WhatsApp summaries, AI product copy/catalog generation, and document/invoice extraction into structured sheets or databases.
 
-### 4. Cross-Platform & Native Mobile Apps
-
-- **Starting Price**: $349 USD / ৳39,990 BDT
-- **Timeline**: 7–21 days
-- **Technology Stack**: Flutter, React Native, Native Android Kotlin, Firebase, SQLite
-- **Deliverables**: Production iOS & Android builds, offline-first local database caching, push notifications, and App Store / Google Play publishing assistance.
-
-### 5. Autonomous AI Voice Agents & Phone Receptionists
-
-- **Starting Price**: $599 USD / ৳69,990 BDT
-- **Timeline**: 7–12 days
-- **Technology Stack**: Twilio, Vapi, ElevenLabs, Node.js, FastAPI
-- **Deliverables**: Low-latency phone answering (<600ms), verified pricing knowledge base, automated Google Calendar booking, and zero carrier markup.
-
-### 6. Private Enterprise AI Knowledge Hub & Secure RAG
-
-- **Starting Price**: $899 USD / ৳99,990 BDT
-- **Timeline**: 10–14 days
-- **Technology Stack**: Supabase pgvector, Next.js, Claude 3.5 Sonnet, LangChain, TypeScript
-- **Deliverables**: Isolated vector search engine, streaming UI, exact PDF page citations, and strict Row-Level Security permissions.
-
-### 7. Intelligent Document Processing (IDP) & OCR Pipelines
-
-- **Starting Price**: $699 USD / ৳79,990 BDT
-- **Timeline**: 7–12 days
-- **Technology Stack**: Claude 3.5 Vision, Gemini 2.0 Flash, Python / Node.js, PostgreSQL, Docker
-- **Deliverables**: Multi-page PDF/receipt extraction into validated JSON, admin verification review queue, and ERP/accounting sync.
-
-### 8. Autonomous Agentic Workflows & CRM Orchestration
-
-- **Starting Price**: $549 USD / ৳59,990 BDT
+### 4. AI Voice Receptionist & Booking Assistant (SVC-04)
+- **Starting Price**: $350 USD / ৳40,000 BDT
 - **Timeline**: 7–10 days
-- **Technology Stack**: n8n (Docker), Python, LangGraph, Telegram Bot API, PostgreSQL
-- **Deliverables**: Self-hosted unmetered workflow automation, prospect domain enrichment, and interactive Telegram command dashboards.
+- **Technology Stack**: Vapi, ElevenLabs, Twilio, Cal.com / Google Calendar
+- **Deliverables**: 24/7 inbound voice assistant that answers common questions, qualifies callers, checks real-time calendar slots, books appointments, and sends instant call summaries.
 
-### 9. Full-Stack SaaS & Scalable Backend Architectures
+### 5. E-Commerce Storefronts & Booking Platforms (SVC-05)
+- **Starting Price**: $450 USD / ৳50,000 BDT
+- **Timeline**: 10–14 days
+- **Technology Stack**: Next.js, PostgreSQL / Supabase, Stripe, bKash, Nagad, Tailwind CSS
+- **Deliverables**: Custom storefront, product catalog & inventory dashboard, checkout with global or local payment rails, courier dispatch workflow, and discount codes.
 
-- **Starting Price**: $799 USD / ৳89,990 BDT
-- **Timeline**: 10–18 days
-- **Technology Stack**: Node.js, Express, PostgreSQL, Supabase, Redis, Docker
-- **Deliverables**: Normalized relational database schema, Zod-validated APIs, PgBouncer connection pooling, and Docker deployment recipes.
-
-### 10. Enterprise Security Hardening & Zero-Downtime Migration
-
-- **Starting Price**: $399 USD / ৳44,990 BDT
-- **Timeline**: 4–10 days
-- **Technology Stack**: Next.js, PostgreSQL, Docker, Cloudflare WAF, Strix CLI
-- **Deliverables**: Comprehensive penetration audit report, remediation of P0/P1 security flaws, zero-downtime database migration from legacy WordPress/PHP, and 100% SEO redirect preservation.
+### 6. Cross-Platform Mobile Apps & Web App MVPs (SVC-06)
+- **Starting Price**: $350 USD / ৳40,000 BDT
+- **Timeline**: 10–21 days
+- **Technology Stack**: Flutter, React / Next.js, Supabase, PostgreSQL, SQLite
+- **Deliverables**: Scoped MVP built around your core user workflow, authentication, database integration, offline-ready mobile screens, and store submission guidance.
 
 ---
 
-## Live System Diagnostics & Web Audit Engine
+## Selected Live Products
 
-Rymthos Dev features a proprietary real-time website diagnostics terminal. It inspects any business website in real-time, uncovering:
-
-- Core Web Vitals and load latency
-- Mobile responsiveness and viewport clipping
-- E-commerce checkout friction and broken carts
-- SSL, security headers, and SSRF vulnerabilities
-- Estimated monthly revenue lost due to conversion friction
-
----
-
-## Transparent Flat-Rate Pricing Tiers
-
-1. **Starter**: $179 USD / ৳19,990 BDT
-   - High-trust personal brand site or landing page
-   - Up to 5 custom pages, mobile-first design, contact form, SEO structure
-   - Timeline: 7–10 days
-2. **Business**: $449 USD / ৳49,990 BDT
-   - Multi-page corporate site with lead generation engine
-   - Content management, automated email/Telegram alerts, advanced SEO
-   - Timeline: 14–18 days
-3. **Scale / Full-Stack**: $999 USD / ৳109,990 BDT
-   - Bespoke web application, SaaS platform, or mobile app
-   - Relational database, role-based auth, payments, API integrations
-   - Timeline: 21–30 days
-4. **E-Commerce Engine**: $749 USD / ৳79,990 BDT
-   - Full-featured storefront with automated courier dispatch and admin panel
-   - Timeline: 14–21 days
-
----
-
-## Selected Projects
-
-- **100ToolCrate** (`https://100toolcrate.com`): A suite of 100+ client-side utility tools for developers and creators. Built for extreme privacy with zero tracking scripts and instant execution.
-- **Salah Companion** (`https://github.com/enoch77-max/Salah_Companion`): Open-source mobile application built with Flutter. Provides offline prayer times, Qibla compass, and zero analytics tracking.
-- **Commerce Engine**: High-velocity headless e-commerce storefront with sub-second tokenized checkout, real-time inventory locking, and multi-currency billing.
-- **Pulse Analytics**: Enterprise real-time business intelligence dashboard with role-based access control, live telemetry, and sub-5ms caching.
+- **100ToolCrate** (`https://100toolcrate.com`): A live web platform featuring 100+ browser-based utilities for creators and developers — instant execution, zero tracking scripts, and clean responsive UX.
+- **Salah Companion** (`https://github.com/enoch77-max/Salah_Companion`): Open-source Flutter mobile application with offline prayer calculations, Qibla compass, Quran reader, and dhikr counter, published on Google Play.
 
 ---
 
@@ -145,7 +77,6 @@ Rymthos Dev features a proprietary real-time website diagnostics terminal. It in
 - **Primary WhatsApp (Bangladesh)**: `+880 1400 788 738`
 - **Direct Phone / WhatsApp (Saudi Arabia)**: `+966 57 187 6846`
 - **Website**: `https://rymthos.dev`
-- **Hours**: 24/7 International Client Support
 
 ```json
 {
@@ -157,19 +88,10 @@ Rymthos Dev features a proprietary real-time website diagnostics terminal. It in
     "@type": "Person",
     "name": "Md. Billal Hossain"
   },
-  "description": "Custom websites, mobile apps, e-commerce and AI integrations — secure, fast, and built to convert.",
+  "description": "Custom websites, AI assistants & workflow automation, e-commerce stores, and mobile apps.",
   "email": "contact@rymthos.dev",
   "telephone": "+966571876846",
   "areaServed": "Worldwide",
-  "knowsAbout": [
-    "Full-Stack Web Development",
-    "Backend & Database Architecture",
-    "Mobile Apps (Flutter, React Native, Kotlin)",
-    "E-Commerce Systems",
-    "API Security & Hardening",
-    "UI/UX Design",
-    "Autonomous AI Agents"
-  ],
-  "priceRange": "$179 - $2500"
+  "priceRange": "$180 - $1600"
 }
 ```

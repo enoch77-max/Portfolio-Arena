@@ -9,6 +9,7 @@ import {
   API_DOCS_HTML,
   API_DOCS_MARKDOWN,
 } from '../src/content/apiCatalog.ts';
+import { HOME_MARKDOWN, SERVICES_MARKDOWN, LLMS_TXT, LLMS_FULL_TXT } from '../src/content/siteMarkdown.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,6 +49,12 @@ function writeArtifactsTo(baseDir) {
     null,
     2
   );
+
+  // Keep text endpoints aligned with the current visible service menu.
+  fs.writeFileSync(path.join(baseDir, 'index.md'), HOME_MARKDOWN, 'utf-8');
+  fs.writeFileSync(path.join(baseDir, 'services.md'), SERVICES_MARKDOWN, 'utf-8');
+  fs.writeFileSync(path.join(baseDir, 'llms.txt'), LLMS_TXT, 'utf-8');
+  fs.writeFileSync(path.join(baseDir, 'llms-full.txt'), LLMS_FULL_TXT, 'utf-8');
 
   // 1. RFC 9727 API Catalog files
   fs.writeFileSync(path.join(wellKnownDir, 'api-catalog'), catalogJson, 'utf-8');

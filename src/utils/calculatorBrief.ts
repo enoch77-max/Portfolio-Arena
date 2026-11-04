@@ -5,7 +5,7 @@ export interface CalculatorAddon {
 }
 
 export interface CalculatorEstimateData {
-  typeKey: 'website' | 'ecommerce' | 'mobile' | 'webapp';
+  typeKey: 'website' | 'ai' | 'ecommerce' | 'mobile' | 'webapp';
   typeLabel: string;
   planName: string;
   planPriceUsd: number;
@@ -55,129 +55,77 @@ export function formatCalculatorBrief(data: CalculatorEstimateData): {
   const buildTotalStr = `${sym}${data.buildTotal.toLocaleString()} ${data.currency}`;
   const runningTotalStr = `${sym}${Math.round(data.runningTotal).toLocaleString()}/${data.billing}`;
 
-  // Map type to Contact form dropdown option:
-  // Options in Contact.tsx: ['Website', 'E-Commerce', 'Mobile App', 'Web App', 'AI System', 'Other']
   const typeMap: Record<CalculatorEstimateData['typeKey'], string> = {
     website: 'Website',
+    ai: 'AI System',
     ecommerce: 'E-Commerce',
     mobile: 'Mobile App',
     webapp: 'Web App',
   };
-  const mappedType = typeMap[data.typeKey] || 'Website';
 
-  // Map build price in USD equivalent to contact form budget dropdown
-  // Options: ['Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+']
-  const usdEquivalent = data.currency === 'USD' ? data.buildTotal : data.buildTotal / 115;
-  let mappedBudget = '$200–$500';
-  if (usdEquivalent < 200) {
-    mappedBudget = 'Under $200';
-  } else if (usdEquivalent <= 500) {
-    mappedBudget = '$200–$500';
-  } else if (usdEquivalent <= 1000) {
-    mappedBudget = '$500–$1,000';
-  } else if (usdEquivalent <= 2500) {
-    mappedBudget = '$1,000–$2,500';
-  } else {
-    mappedBudget = '$2,500+';
-  }
+  const usdEquiv =
+    data.currency === 'USD' ? data.buildTotal : Math.round(data.buildTotal / 115);
 
-  // Format add-ons list
-  const addonLines =
+  let budget = '$200–$500';
+  if (usdEquiv < 200) budget = 'Under $200';
+  else if (usdEquiv <= 500) budget = '$200–$500';
+  else if (usdEquiv <= 1000) budget = '$500–$1,000';
+  else if (usdEquiv <= 2500) budget = '$1,000–$2,500';
+  else budget = '$2,500+';
+
+  const planPriceFormatted = `${sym}${getP(data.planPriceUsd, data.planPriceBdt).toLocaleString()}`;
+  const addonsLines =
     data.addons.length > 0
       ? data.addons
           .map((a) => `  • ${a.name} (+${sym}${getP(a.usd, a.bdt).toLocaleString()})`)
           .join('\n')
-      : '  • None (Base configuration)';
+      : '  • None selected';
 
-  const addonShortList =
-    data.addons.length > 0
-      ? data.addons.map((a) => a.name).join(', ')
-      : 'None';
+  const carePriceFormatted =
+    data.carePriceUsd === 0
+      ? 'Self-managed ($0)'
+      : `${data.careName} (${sym}${getP(data.carePriceUsd, data.carePriceBdt).toLocaleString()}/mo — ${data.careDesc})`;
 
-  // Formatted structured message for textarea and lead storage
-  const structuredMessage = [
-    `📋 PROJECT BRIEF & ESTIMATE (Captured from Calculator)`,
-    `═══════════════════════════════════════════`,
-    `• Service: ${data.typeLabel} — ${data.planName} Tier`,
-    `• Estimated One-Time Build: ${buildTotalStr}`,
-    `• Estimated Ongoing Infrastructure: ${runningTotalStr}`,
+  const hostingLine = `${data.hostingLabel} (${sym}${getP(data.hostingPriceUsd, data.hostingPriceBdt).toLocaleString()}/mo)${
+    data.hasBusinessEmail
+      ? ` + Business Email (+${sym}${getP(data.emailPriceUsd, data.emailPriceBdt).toLocaleString()}/mo)`
+      : ''
+  }`;
+
+  const summaryBlock = [
+    `📋 PROJECT BRIEF & ESTIMATE`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `• Category: ${data.typeLabel}`,
+    `• Base Package: ${data.planName} (${planPriceFormatted})`,
+    `• Selected Add-Ons (${data.addons.length}):`,
+    addonsLines,
+    `• Care Plan: ${carePriceFormatted}`,
+    `• Cloud & Email: ${hostingLine}`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `• Estimated One-Time Build: ${buildTotalStr} (50/50 milestone split)`,
+    `• Estimated Running Cost: ${runningTotalStr}`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
     ``,
-    `⚙️ CONFIGURED SPECIFICATIONS:`,
-    `• Base Plan: ${data.planName} (${sym}${getP(data.planPriceUsd, data.planPriceBdt).toLocaleString()})`,
-    `• Selected Add-ons (${data.addons.length}):`,
-    addonLines,
-    `• Care & Maintenance: ${data.careName}${
-      data.carePriceUsd > 0
-        ? ` (+${sym}${getP(data.carePriceUsd, data.carePriceBdt).toLocaleString()}/mo)`
-        : ''
-    } — ${data.careDesc}`,
-    `• Cloud Infrastructure: ${data.hostingLabel} (~${sym}${getP(data.hostingPriceUsd, data.hostingPriceBdt).toLocaleString()}/mo)`,
-    `• Business Email: ${
-      data.hasBusinessEmail
-        ? `Yes (~${sym}${getP(data.emailPriceUsd, data.emailPriceBdt).toLocaleString()}/seat/mo)`
-        : 'Not requested'
-    }`,
-    `• Billing Cycle: ${data.billing === 'yr' ? 'Yearly (includes 2 months care discount)' : 'Monthly'}`,
-    `═══════════════════════════════════════════`,
-    `💬 PROJECT VISION & REQUIREMENTS:`,
-    `(Please feel free to add your brand details, specific goals, target launch date, or reference links here)`,
+    `Project goals & timeline notes:`,
+    ``,
   ].join('\n');
 
-  // WhatsApp message (conversational and clean)
   const whatsappMessage = [
-    `Hi Rymthos Dev,`,
+    `Hello Rymthos Dev,`,
     ``,
-    `I've configured an estimate on your calculator for a *${data.typeLabel}* and would like to proceed with an exact quote.`,
+    `I configured an estimate on the Rymthos website. Please review the scope and next steps:`,
     ``,
-    `📋 *ESTIMATE SUMMARY*`,
-    `• *Service:* ${data.typeLabel} (${data.planName} Tier)`,
-    `• *Estimated Build:* ${buildTotalStr}`,
-    `• *Ongoing Cost:* ${runningTotalStr}`,
-    ``,
-    `⚙️ *Configured Options:*`,
-    `• *Base Plan:* ${data.planName}`,
-    `• *Add-ons:* ${addonShortList}`,
-    `• *After-Launch Care:* ${data.careName}`,
-    `• *Infrastructure:* ${data.hostingLabel}`,
-    `• *Business Email:* ${data.hasBusinessEmail ? 'Included' : 'Not needed'}`,
-    ``,
-    `Let's discuss the scope and timeline!`,
+    summaryBlock,
   ].join('\n');
 
-  // Email subject & body
-  const emailSubject = `Project Quote Request: ${data.typeLabel} (${data.planName}) — Rymthos Dev`;
-  const emailBody = [
-    `Hi Rymthos Dev Team,`,
-    ``,
-    `I configured an estimate using your project calculator and would like to receive an exact, fixed quote.`,
-    ``,
-    `=============================`,
-    `ESTIMATE OVERVIEW`,
-    `=============================`,
-    `• Service: ${data.typeLabel} (${data.planName} Tier)`,
-    `• Estimated One-Time Build: ${buildTotalStr}`,
-    `• Estimated Ongoing Infrastructure: ${runningTotalStr}`,
-    ``,
-    `CONFIGURED SPECIFICATIONS:`,
-    `• Base Plan: ${data.planName} (${sym}${getP(data.planPriceUsd, data.planPriceBdt).toLocaleString()})`,
-    `• Add-ons (${data.addons.length}): ${addonShortList}`,
-    `• After-Launch Care: ${data.careName} (${data.careDesc})`,
-    `• Cloud Infrastructure: ${data.hostingLabel}`,
-    `• Business Email: ${data.hasBusinessEmail ? 'Yes' : 'No'}`,
-    `• Billing Cycle: ${data.billing === 'yr' ? 'Yearly' : 'Monthly'}`,
-    ``,
-    `=============================`,
-    `ADDITIONAL PROJECT NOTES:`,
-    `[Feel free to add your project background, desired timeline, or reference links]`,
-    ``,
-    `Best regards,`,
-  ].join('\n');
+  const emailSubject = `Project Estimate: ${data.typeLabel} — ${data.planName} (${buildTotalStr})`;
+  const emailBody = whatsappMessage;
 
   return {
     briefPayload: {
-      type: mappedType,
-      budget: mappedBudget,
-      message: structuredMessage,
+      type: typeMap[data.typeKey],
+      budget,
+      message: summaryBlock,
       estimate: {
         typeLabel: data.typeLabel,
         planName: data.planName,

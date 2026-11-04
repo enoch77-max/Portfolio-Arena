@@ -1,22 +1,23 @@
 import { useEffect } from 'react';
 import { Head } from 'vite-react-ssg';
 import { allServices } from '../../data/servicesData';
+import { FAQ_ITEMS } from '../../data/faq';
 import type { RouteView } from '../../types';
 
 const SITE_URL = 'https://rymthos.dev';
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-const OG_IMAGE_ALT = 'Rymthos Dev — bespoke web, mobile and cloud systems architecture';
+const OG_IMAGE_ALT = 'Rymthos Dev — independent product builder';
 
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/#founder`;
 
-const HOME_TITLE = 'Rymthos Dev — Bespoke Web, Mobile & Cloud Systems Architecture';
+const HOME_TITLE = 'Rymthos Dev — Websites, Small Apps & Practical AI Workflows';
 const HOME_DESCRIPTION =
-  'Rymthos Dev is an elite software engineering studio founded by Md. Billal Hossain. We build bespoke web applications, mobile apps (Flutter, React Native, Android Kotlin), and cloud systems engineered to scale and convert.';
-const SERVICES_TITLE = 'Services & Architecture Solutions — Rymthos Dev';
+  'Independent product studio building focused websites, apps, online stores and practical AI workflows. Written scope, fixed pricing, full code ownership.';
+const SERVICES_TITLE = 'Web, App & AI Workflow Services — Rymthos Dev';
 const SERVICES_DESCRIPTION =
-  'Explore custom web applications, mobile engineering in Flutter, React Native, and Android Kotlin, cloud architecture, and AI integrations by Rymthos Dev.';
+  'Starting scopes and prices for small websites, apps, online stores, and human-reviewed AI workflow pilots by Rymthos Dev.';
 
 const websiteSchema = {
   '@type': 'WebSite',
@@ -24,8 +25,7 @@ const websiteSchema = {
   url: `${SITE_URL}/`,
   name: 'Rymthos Dev',
   alternateName: ['Rymthos', 'RymthosDev'],
-  description:
-    'Custom websites, mobile apps, e-commerce, and AI integrations engineered from scratch to convert.',
+  description: HOME_DESCRIPTION,
   inLanguage: 'en-US',
   publisher: { '@id': ORGANIZATION_ID },
 };
@@ -41,25 +41,25 @@ const organizationSchema = {
     '@type': 'Person',
     '@id': FOUNDER_ID,
     name: 'Md. Billal Hossain',
-    jobTitle: 'Principal Systems Architect & Founder',
+    jobTitle: 'Founder of Rymthos Dev',
     url: `${SITE_URL}/`,
     sameAs: ['https://github.com/enoch77-max', 'https://wa.me/966571876846'],
   },
   email: 'contact@rymthos.dev',
-  telephone: '+966571876846',
+  telephone: '+8801400788738',
   areaServed: 'Worldwide',
   knowsAbout: [
-    'Full-Stack Web Development',
-    'Backend & Database Architecture',
-    'Mobile Apps (Flutter, React Native, Kotlin)',
-    'E-Commerce Systems & Payment Gateways',
-    'API Security & Hardening',
-    'Autonomous AI Agents & RAG',
+    'Custom websites and landing pages',
+    'Small web applications and product MVPs',
+    'Flutter app prototypes',
+    'Starter e-commerce websites',
+    'AI-assisted workflow integrations',
+    'Source-based knowledge assistants',
   ],
-  priceRange: '$179 - $2500 USD',
+  priceRange: '$180 - $900 USD',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Engineering & Development Services',
+    name: 'Product builds and AI workflow services',
     itemListElement: allServices.map((service) => ({
       '@type': 'Offer',
       itemOffered: {
@@ -77,48 +77,11 @@ const organizationSchema = {
 const faqSchema = {
   '@type': 'FAQPage',
   '@id': `${SITE_URL}/#faq`,
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What services does Rymthos Dev provide?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Rymthos Dev provides end-to-end bespoke software engineering, including custom React and Next.js web applications, cross-platform and native mobile apps (Flutter, React Native, Android Kotlin), cloud backend architecture (PostgreSQL, Supabase, Cloudflare Workers), e-commerce systems with global and local payment gateways, and autonomous AI integrations.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How much does a custom website or mobile application cost?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Custom web application packages start at $179 USD (৳19,990 BDT), mobile applications start at $399 USD (৳44,990 BDT), and full-scale headless e-commerce platforms start at $449 USD (৳49,990 BDT). All pricing is transparent and includes 100% intellectual property code ownership.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How long does delivery take for an MVP or web application?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Core web applications and MVPs are delivered in 7 to 14 business days. Mobile applications and multi-role platforms are delivered in 14 to 28 business days with milestone-based code reviews and live staging links.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you support local payment gateways like bKash and Nagad alongside Stripe?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. We integrate global payment processors (Stripe, PayPal, Apple Pay, Google Pay) as well as Bangladeshi local payment rails (bKash, Nagad, Rocket, SSLCommerz) with automated webhook verification and zero platform revenue cut.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Who owns the code and intellectual property after completion?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You retain 100% intellectual property ownership upon project delivery. Complete Git repositories, deployment scripts, database schemas, and documentation are transferred directly to your organization.',
-      },
-    },
-  ],
+  mainEntity: FAQ_ITEMS.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 };
 
 const homeSchema = {
@@ -255,7 +218,7 @@ function syncHead(
 
   const metaTags: Array<['name' | 'property', string, string]> = [
     ['name', 'description', description],
-    ['name', 'author', 'Md. Billal Hossain'],
+    ['name', 'author', 'Rymthos Dev'],
     [
       'name',
       'robots',
@@ -326,7 +289,7 @@ export default function Seo({ view }: { view: RouteView }) {
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="author" content="Md. Billal Hossain" />
+      <meta name="author" content="Rymthos Dev" />
       <meta
         name="robots"
         content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"

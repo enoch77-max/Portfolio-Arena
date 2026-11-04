@@ -1,11 +1,8 @@
 /**
- * The signature section header from the reference design:
+ * The signature section header:
  *
- *   01 / SELECTED WORK                    REAL PRODUCTS. OPEN TO INSPECTION.
+ *   [ 01 / SELECTED WORK ]                REAL PRODUCTS. OPEN TO INSPECTION.
  *   ────────────────────────────────────────────────────────────────────────
- *
- * A mono index + label on the left in the accent colour, a mono qualifier on
- * the right, and a full hairline underneath. Replaces the previous eyebrow.
  */
 export default function SectionHead({
   index,

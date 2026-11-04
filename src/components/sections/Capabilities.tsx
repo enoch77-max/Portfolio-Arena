@@ -3,80 +3,74 @@ import SectionHead from '../ui/SectionHead';
 import SectionTitle from '../ui/SectionTitle';
 import { allServices } from '../../data/servicesData';
 import type { Currency } from '../../types';
+import type { FormBriefPayload } from '../../utils/calculatorBrief';
 
-/**
- * CAPABILITIES
- * The dark band from the reference: numbered rows, a starting price and a
- * +/− toggle at the right, expanding to reveal the scope, stack and CTA.
- * Data comes straight from servicesData so prices stay authoritative.
- */
-const ORDER = [
-  ['web-saas'],
-  'svc-mobile-flutter',
-  'svc-android',
-  'svc-ecom-headless',
-  'svc-pos',
-  ['ai-voice-agents'],
-  ['backend-cloud'],
-  ['security-rescue'],
-];
-
-/** The four headline capabilities shown in the accordion, mapped to services. */
 const CAPABILITIES = [
   {
     n: '01',
-    title: 'Websites & web applications',
+    title: 'Custom websites, landing pages & brand hubs',
     serviceIds: ['web-saas'],
+    formType: 'Website',
     blurb:
-      'A distinctive brand website, a practical business platform, or your next SaaS product.',
+      'High-converting marketing sites, portfolios, restaurant/clinic booking sites, and business hubs built from scratch.',
     deliver:
-      'Custom interface design, responsive development, core user flows, and launch handover.',
-    stack: ['React', 'TypeScript', 'Full-stack development'],
+      'Custom responsive design, smooth micro-animations, lead capture forms, on-page SEO schema, and full Git repository handover.',
+    stack: ['React 19', 'Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
     n: '02',
-    title: 'Mobile app engineering',
-    serviceIds: ['flutter-mobile', 'android-native'],
-    blurb: 'Native performance on Android, or one Flutter codebase for both stores.',
+    title: 'AI chatbots, knowledge assistants & WhatsApp bots',
+    serviceIds: ['ai-chatbot-concierge'],
+    formType: 'AI System',
+    blurb:
+      '24/7 branded AI assistants trained on your pages, PDFs, and FAQs that qualify visitors and hand off warm leads.',
     deliver:
-      'Material 3 interface, offline-first storage, push notifications, and store submission handled end to end.',
-    stack: ['Flutter', 'Kotlin', 'React Native'],
+      'Custom web widget or WhatsApp responder, strict factual guardrails, lead capture, and instant notifications to your phone.',
+    stack: ['OpenAI', 'Claude', 'Vector Search', 'WhatsApp Cloud'],
   },
   {
     n: '03',
-    title: 'Backend & cloud systems',
-    serviceIds: ['backend-cloud'],
-    blurb: 'The database, APIs and infrastructure your product runs on.',
+    title: 'AI workflow, lead triage & content automation',
+    serviceIds: ['ai-workflows'],
+    formType: 'AI System',
+    blurb:
+      'Eliminate manual copy-pasting between forms, emails, PDFs, spreadsheets, and your CRM.',
     deliver:
-      'Schema design, row-level security, REST and GraphQL APIs, payment webhooks, and deployment pipelines.',
-    stack: ['PostgreSQL', 'Node.js', 'Supabase'],
+      'Automated n8n/Make pipelines, AI lead research & reply drafting, PDF/invoice data extraction, and Telegram approval alerts.',
+    stack: ['n8n / Make', 'OpenAI / Claude', 'Google Sheets & Notion', 'Telegram API'],
   },
   {
     n: '04',
-    title: 'E-commerce & retail POS',
-    serviceIds: ['ecommerce', 'restaurant-pos'],
-    blurb: 'Storefronts that take real money and dispatch real orders.',
+    title: 'AI voice receptionists & appointment booking',
+    serviceIds: ['ai-voice-agents'],
+    formType: 'AI System',
+    blurb:
+      'Natural-sounding 24/7 voice agents that answer calls, check live calendar availability, and book appointments.',
     deliver:
-      'Checkout, inventory, courier integrations, discount engine, and an admin dashboard you actually enjoy using.',
-    stack: ['Stripe', 'bKash', 'Pathao API'],
+      'Custom voice persona & call script, Google Calendar / Cal.com live sync, and instant call transcript summaries.',
+    stack: ['Vapi', 'ElevenLabs', 'Twilio', 'Cal.com / Google Calendar'],
   },
   {
     n: '05',
-    title: 'AI systems & integrations',
-    serviceIds: ['ai-voice-agents'],
-    blurb: 'Voice agents, private knowledge hubs, and document pipelines.',
+    title: 'E-commerce storefronts & cloud retail POS',
+    serviceIds: ['ecommerce'],
+    formType: 'E-Commerce',
+    blurb:
+      'Storefronts that process real payments and dispatch orders from day one — with zero platform commission cuts.',
     deliver:
-      'Retrieval pipelines grounded in your own data, telephony integration, and human-in-the-loop review.',
-    stack: ['OpenAI', 'LangChain', 'Vector search'],
+      'Stripe/PayPal or bKash/Nagad/COD checkout, product & order dashboard, coupon engine, and optional AI catalog copywriter.',
+    stack: ['Next.js', 'Supabase / PostgreSQL', 'Stripe', 'bKash & Nagad'],
   },
   {
     n: '06',
-    title: 'Codebase rescue & modernization',
-    serviceIds: ['security-rescue'],
-    blurb: 'For the site or app that has stopped being an asset.',
+    title: 'Cross-platform mobile apps & web app MVPs',
+    serviceIds: ['flutter-mobile', 'website-revamp'],
+    formType: 'Mobile App',
+    blurb:
+      'Focused Flutter mobile apps (Android & iOS) and full-stack web MVPs built around your core user workflow.',
     deliver:
-      'Audit, security hardening, dependency rescue, and a migration plan with zero downtime.',
-    stack: ['Audits', 'Migration', 'Hardening'],
+      'Scoped core screens, user auth, cloud database, offline storage, live staging build, and store submission guidance.',
+    stack: ['Flutter', 'React / Next.js', 'Supabase', 'SQLite Offline'],
   },
 ];
 
@@ -98,22 +92,24 @@ function timelineFor(serviceIds: string[]) {
 export default function Capabilities({
   currency = 'USD',
   onContact,
+  onNavigateServices,
 }: {
   currency?: Currency;
-  onContact?: () => void;
+  onContact?: (payload?: FormBriefPayload | string) => void;
+  onNavigateServices?: () => void;
 }) {
   const [open, setOpen] = useState(0);
 
   return (
     <section id="capabilities" className="band-ink sec">
       <div className="shell">
-        <SectionHead index="02" label="Capabilities" aside="One partner. The whole product." />
+        <SectionHead index="04" label="Capabilities" aside="One partner. Clear scope." />
 
         <SectionTitle
           className="mt-12 mb-14"
           lead="From interface"
-          accent="to infrastructure."
-          lede="Start with the problem. We'll choose the right tools. Custom design and engineering, with a clear scope and a fixed quote before the build."
+          accent="to AI automation."
+          lede="Start with the problem worth solving. We agree a focused scope, one written price, and a clear timeline before the build begins."
         />
 
         <div className="border-t border-paper/15">
@@ -124,17 +120,20 @@ export default function Capabilities({
             return (
               <div key={cap.n} className="border-b border-paper/15">
                 <button
+                  type="button"
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
                   className="group flex w-full items-center gap-5 py-6 text-left lg:gap-8 lg:py-7"
                 >
                   <span className="t-label w-7 shrink-0 text-paper/40 tabular">{cap.n}</span>
                   <span
-                    className={`t-h3 flex-1 transition-colors ${isOpen ? 'text-paper' : 'text-paper/85 group-hover:text-paper'}`}
+                    className={`t-h3 flex-1 transition-colors ${
+                      isOpen ? 'text-paper' : 'text-paper/85 group-hover:text-paper'
+                    }`}
                   >
                     {cap.title}
                   </span>
-                  <span className="t-label hidden shrink-0 text-paper/45 sm:block">
+                  <span className="t-label hidden shrink-0 text-paper/55 sm:block">
                     {price ?? 'Let’s scope it'}
                   </span>
                   <span
@@ -150,7 +149,6 @@ export default function Capabilities({
                   </span>
                 </button>
 
-                {/* expanded detail */}
                 <div
                   className={`grid transition-[grid-template-rows] duration-500 ease-out ${
                     isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
@@ -158,34 +156,41 @@ export default function Capabilities({
                 >
                   <div className="overflow-hidden">
                     <div className="grid gap-8 pb-9 lg:grid-cols-12 lg:gap-10 lg:pl-[3.25rem]">
-                      <p className="t-body text-[0.9375rem] text-paper/62 lg:col-span-4">
+                      <p className="t-body text-[0.9375rem] text-paper/65 lg:col-span-4">
                         {cap.blurb}
                       </p>
                       <div className="lg:col-span-5">
                         <p className="t-label mb-2 text-paper/40">What you get</p>
-                        <p className="t-body text-[0.9375rem] text-paper/80">{cap.deliver}</p>
+                        <p className="t-body text-[0.9375rem] text-paper/85">{cap.deliver}</p>
                       </div>
                       <div className="lg:col-span-3">
                         {timeline && (
                           <>
-                            <p className="t-label mb-2 text-paper/40">Typical timeline</p>
+                            <p className="t-label mb-2 text-paper/40">Typical sprint</p>
                             <p className="font-display text-lg font-semibold tracking-[-0.02em] text-paper">
                               {timeline}
                             </p>
                           </>
                         )}
                         <button
-                          onClick={onContact}
-                          className="t-label group mt-5 inline-flex items-center gap-2 border-b border-paper/40 pb-1 text-paper transition-colors hover:border-paper"
+                          type="button"
+                          onClick={() =>
+                            onContact?.({
+                              type: cap.formType,
+                              budget: '$200–$500',
+                              message: `Hello Rymthos team — I'd like to discuss "${cap.title}" (${price ?? 'custom scope'}). My project goal is: `,
+                            })
+                          }
+                          className="t-label group mt-5 inline-flex items-center gap-2 border-b border-paper/40 pb-1 text-paper transition-colors hover:border-red hover:text-red"
                         >
-                          Discuss your scope
+                          Discuss this scope
                           <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden>
                             <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
                           </svg>
                         </button>
                       </div>
                       <div className="lg:col-span-12">
-                        <p className="t-label text-paper/35">
+                        <p className="t-label text-paper/40">
                           {cap.stack.join(' / ').toUpperCase()}
                         </p>
                       </div>
@@ -197,13 +202,21 @@ export default function Capabilities({
           })}
         </div>
 
-        <p className="t-label mt-6 text-paper/35 normal-case">
-          Starting prices in {currency}. Final price and timeline depend on your agreed scope. No
-          checkout, no surprise commitment.
-        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <p className="t-label text-paper/45 normal-case">
+            Starting prices in {currency}. 50% deposit starts the sprint; 50% only after you test the live staging link.
+          </p>
+          {onNavigateServices && (
+            <button
+              type="button"
+              onClick={onNavigateServices}
+              className="pill pill-paper cursor-pointer transition-transform hover:-translate-y-0.5"
+            >
+              Browse all services &amp; add-ons ↗
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );
 }
-
-export { ORDER };
