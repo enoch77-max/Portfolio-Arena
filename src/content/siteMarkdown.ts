@@ -117,13 +117,13 @@ Modern development tools and AI-assisted workflows keep delivery efficient. Clie
 
 export const SERVICES_MARKDOWN = `---
 title: Complete Services Catalog — Rymthos Dev
-description: Detailed breakdown of websites, AI assistants, workflow automations, e-commerce stores, and mobile/web app packages offered by Rymthos Dev.
+description: Compare starting prices, delivery windows, inclusions, and optional upgrades for websites, apps, online stores, and AI workflow pilots.
 url: https://rymthos.dev/services
 ---
 
 # Rymthos Dev — Complete Engineering Services Catalog
 
-Below is the complete directory of product packages, AI automation services, deliverables, timelines, and modular add-ons offered by Rymthos Dev. Every package runs on a transparent fixed quote with 50/50 milestone billing.
+Browse product packages, AI services, deliverables, timelines, and optional add-ons. Every project starts with a written scope and fixed quote, with 50/50 milestone billing.
 
 ---
 
@@ -218,13 +218,13 @@ Below is the complete directory of product packages, AI automation services, del
 `;
 
 export const LLMS_TXT = `# Rymthos Dev
-> Rymthos Dev builds custom websites, practical AI assistants and workflow automations, e-commerce stores, and mobile/web app MVPs.
+> Focused websites, practical AI assistants and workflow automations, e-commerce stores, and mobile/web app MVPs.
 
-Direct 1-on-1 collaboration, transparent fixed-scope pricing, 50/50 milestone protection, and 100% source code ownership.
+Direct studio communication, transparent fixed-scope pricing, 50/50 milestone protection, and full source-code ownership.
 
 ## Documentation & Machine-Readable Resources
 
-- [Home Page Overview](https://rymthos.dev/index.md): Complete summary of Rymthos Dev positioning, services, pricing tiers, and contact channels.
+- [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
 - [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
 

@@ -7,18 +7,20 @@
  *  • Presented as a monthly equivalent, but billed annually upfront (minimum 1 year, like Hostinger).
  *  • Web hosting: 1–4 years.  VPS hosting: 1–2 years.
  *  • Two crystal-clear options:
- *      1. Rymthos-managed hosting — Rymthos arranges the plan at cost, configures it,
+ *      1. Studio-managed hosting — the studio arranges the plan at cost and configures it,
  *         deploys the project, and tracks renewals for the selected prepaid term.
  *      2. Direct Hostinger purchase — The customer buys in their own account using the
- *         Rymthos partner link; Rymthos handles the separately-priced deployment.
+ *         partner link; the studio handles the separately-priced deployment.
  */
 import type { Currency } from '../types';
 
 const BDT_RATE = 115;
 export const toBdt = (usd: number) => Math.round((usd * BDT_RATE) / 50) * 50;
 
-/** Replace with your live Hostinger partner / affiliate URL */
+/** Add your live Hostinger partner URLs at build time when the account is ready. */
 const env = (import.meta as ImportMeta & { env?: Record<string, string> }).env ?? {};
+export const HOSTINGER_WEB_PARTNER_ACTIVE = Boolean(env.VITE_HOSTINGER_WEB?.trim());
+export const HOSTINGER_VPS_PARTNER_ACTIVE = Boolean(env.VITE_HOSTINGER_VPS?.trim());
 export const HOSTINGER_AFFILIATE_URL =
   env.VITE_HOSTINGER_WEB || 'https://www.hostinger.com/web-hosting';
 export const HOSTINGER_VPS_URL =
@@ -183,7 +185,7 @@ export const INFRA_PLANS: InfraPlan[] = [
 
 /**
  * Service fees for setup, deployment, and management:
- * - Rymthos-managed setup covers plan arrangement, server provisioning, domain linking,
+ * - Studio-managed setup covers plan arrangement, server provisioning, domain linking,
  *   SSL/DNS, deployment, and renewal reminders during the chosen prepaid term.
  * - Direct-purchase setup covers technical deployment, DNS connection, SSL setup, and handover.
  */

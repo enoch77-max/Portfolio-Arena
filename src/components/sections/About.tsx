@@ -10,13 +10,13 @@ export default function About() {
       </div>
       <div className="shell about-grid" data-reveal>
         <div className="founder-photo">
-          <img src="/photo.jpg" alt="Md. Billal Hossain, founder of Rymthos Dev" width={640} height={800} loading="lazy" decoding="async" />
-          <div><strong>Md. Billal Hossain</strong><span>Founder · Rymthos Dev</span></div>
+          <img src="/photo.jpg" alt="Portrait of the studio founder" width={640} height={800} loading="lazy" decoding="async" />
+          <div><strong>Md. Billal Hossain</strong><span>Founder &amp; Lead Engineer</span></div>
         </div>
 
         <div className="founder-copy">
           <h2 className="t-h2">A product studio.<br /><span className="text-red">Built around ownership.</span></h2>
-          <p className="founder-lede">An independent product studio, founded by Md. Billal Hossain, built to deliver clear scope, careful design, and complete ownership.</p>
+          <p className="founder-lede">An independent product studio built around clear scope, careful design, and complete ownership.</p>
           <p className="t-body">We combine product design, modern development and AI-assisted workflows, and stay accountable for the plan, quality checks, and handover. When an agreed scope calls for specialist skills, additional collaborators can contribute within the same delivery process.</p>
 
           <dl className="founder-proof">

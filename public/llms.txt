@@ -1,11 +1,11 @@
 # Rymthos Dev
-> Rymthos Dev builds custom websites, practical AI assistants and workflow automations, e-commerce stores, and mobile/web app MVPs.
+> Focused websites, practical AI assistants and workflow automations, e-commerce stores, and mobile/web app MVPs.
 
-Direct 1-on-1 collaboration, transparent fixed-scope pricing, 50/50 milestone protection, and 100% source code ownership.
+Direct studio communication, transparent fixed-scope pricing, 50/50 milestone protection, and full source-code ownership.
 
 ## Documentation & Machine-Readable Resources
 
-- [Home Page Overview](https://rymthos.dev/index.md): Complete summary of Rymthos Dev positioning, services, pricing tiers, and contact channels.
+- [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
 - [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
 

@@ -365,7 +365,21 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 .closing-cta h2 { margin-top: 13px; font-family: var(--font-display); font-size: clamp(2.15rem,5vw,3.7rem); font-weight: 800; line-height: .95; letter-spacing: -.045em; }
 .closing-cta__action { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .closing-cta__action p { max-width: 43ch; font-size: .87rem; line-height: 1.6; }
-.closing-cta__action .btn-ink { margin-top: 18px; background: var(--color-ink); box-shadow: 4px 4px 0 #fff; }
+/* WhatsApp CTA: light punchy green, keeps the sticker outline + offset shadow */
+.closing-cta__action .btn-ink {
+  margin-top: 18px;
+  background: #7ef29d;
+  border-color: var(--color-ink);
+  color: #0d3b1f;
+  box-shadow: 4px 4px 0 #181818;
+}
+.closing-cta__action .btn-ink:hover {
+  background: #96ffb3;
+  box-shadow: 6px 6px 0 #181818;
+}
+.closing-cta__action .btn-ink:active {
+  background: #6ce891;
+}
 .closing-cta__action small { margin-top: 13px; color: rgb(255 255 255 / .7); font-size: 9px; }
 .contact-grid { display: grid; gap: 32px; margin-top: 32px; }
 .contact-intro h2 { font-size: clamp(3rem,6vw,4.7rem); }

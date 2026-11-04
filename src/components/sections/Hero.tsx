@@ -47,8 +47,8 @@ export default function Hero({
           <span className="pill pill-red rise" style={{ '--d': '.05s' } as React.CSSProperties}>
             Accepting focused projects
           </span>
-          <h1 className="t-display hero__title" aria-label="Not just built. Built to work.">
-            <SplitLine text="Not just built." delay={0.08} />
+          <h1 className="t-display hero__title" aria-label="Rymthos. Built to work.">
+            <SplitLine text="Rymthos." delay={0.08} />
             <SplitLine text="Built to work." delay={0.34} className="text-red" />
           </h1>
           <p className="hero__lede rise" style={{ '--d': '.24s' } as React.CSSProperties}>

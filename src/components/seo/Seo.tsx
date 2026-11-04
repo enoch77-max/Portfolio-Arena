@@ -17,7 +17,7 @@ const HOME_DESCRIPTION =
   'Independent product studio building focused websites, apps, online stores and practical AI workflows. Written scope, fixed pricing, full code ownership.';
 const SERVICES_TITLE = 'Web, App & AI Workflow Services — Rymthos Dev';
 const SERVICES_DESCRIPTION =
-  'Starting scopes and prices for small websites, apps, online stores, and human-reviewed AI workflow pilots by Rymthos Dev.';
+  'Compare starting scopes and prices for websites, apps, online stores, and human-reviewed AI workflow pilots.';
 
 const websiteSchema = {
   '@type': 'WebSite',

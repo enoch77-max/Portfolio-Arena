@@ -110,13 +110,13 @@ Modern development tools and AI-assisted workflows keep delivery efficient. Clie
 
 ---
 title: Complete Services Catalog — Rymthos Dev
-description: Detailed breakdown of websites, AI assistants, workflow automations, e-commerce stores, and mobile/web app packages offered by Rymthos Dev.
+description: Compare starting prices, delivery windows, inclusions, and optional upgrades for websites, apps, online stores, and AI workflow pilots.
 url: https://rymthos.dev/services
 ---
 
 # Rymthos Dev — Complete Engineering Services Catalog
 
-Below is the complete directory of product packages, AI automation services, deliverables, timelines, and modular add-ons offered by Rymthos Dev. Every package runs on a transparent fixed quote with 50/50 milestone billing.
+Browse product packages, AI services, deliverables, timelines, and optional add-ons. Every project starts with a written scope and fixed quote, with 50/50 milestone billing.
 
 ---
 

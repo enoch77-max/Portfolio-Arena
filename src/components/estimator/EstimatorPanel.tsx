@@ -22,6 +22,8 @@ import {
   DIRECT_DEPLOY_FEE_USD,
   ESTIMATE_ADDONS,
   HOSTINGER_AFFILIATE_URL,
+  HOSTINGER_WEB_PARTNER_ACTIVE,
+  HOSTINGER_VPS_PARTNER_ACTIVE,
   HOSTINGER_VPS_URL,
   INFRA_PLANS,
   MANAGED_SERVICE_FEE_BDT,
@@ -81,6 +83,10 @@ export default function EstimatorPanel({
   const plan = INFRA_PLANS.find((p) => p.id === planId) ?? INFRA_PLANS[0];
   const availablePlans = INFRA_PLANS.filter((p) => p.kind === infra);
   const termList = infra === 'none' ? [] : plan.terms;
+  const partnerLinkActive = infra === 'vps' ? HOSTINGER_VPS_PARTNER_ACTIVE : HOSTINGER_WEB_PARTNER_ACTIVE;
+  const directHostingCopy = partnerLinkActive
+    ? 'You pay Hostinger directly in your own account. The hosting account and renewals stay in your name. We handle deployment for the listed fee.'
+    : 'You pay Hostinger directly in your own account at its published rate. Billing stays in your name. We handle deployment for the listed fee.';
 
   const totals = useMemo(() => {
     const build = activeTier.usd + addons.reduce((s, i) => s + ESTIMATE_ADDONS[i].usd, 0);
@@ -153,8 +159,8 @@ export default function EstimatorPanel({
       infra === 'none'
         ? 'Hosting: Existing provider; deployment handled by the customer'
         : mode === 'managed'
-          ? `Hosting: ${plan.name} arranged by us at Hostinger's published rate — ${M2(plan.monthlyUsd, plan.monthlyBdt)}/mo equivalent for ${years} year(s), billed upfront. Setup & term-management fee: ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)}.`
-          : `Hosting: You pay Hostinger directly for ${plan.name} — ${M2(plan.monthlyUsd, plan.monthlyBdt)}/mo equivalent for ${years} year(s), billed upfront. Deployment fee: ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)}.`,
+          ? `Hosting: ${plan.name} arranged at Hostinger's published rate — ${M2(plan.monthlyUsd, plan.monthlyBdt)}/mo equivalent for ${years} year(s), billed upfront. Setup & term-management fee: ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)}.`
+          : `Hosting: You pay Hostinger directly for ${plan.name} — ${M2(plan.monthlyUsd, plan.monthlyBdt)}/mo equivalent for ${years} year(s), billed upfront. Deployment fee: ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)}.${partnerLinkActive ? ' The studio may earn a referral commission at no extra cost.' : ''}`,
       `Care plan: ${CARE_PLANS[care].name}${email ? ' + business email' : ''}`,
       '',
       `One-time build sprint: ${M(totals.build, totals.buildBdt)} (50% to start / 50% after live preview approval)`,
@@ -282,7 +288,7 @@ export default function EstimatorPanel({
                     [
                       'direct',
                       'Buy directly from Hostinger',
-                      'You pay Hostinger directly in your own account. We may earn a referral commission if you use the partner link, at no extra cost. We handle deployment for the listed fee.',
+                      directHostingCopy,
                       `+${M(DIRECT_DEPLOY_FEE_USD[infra], DIRECT_DEPLOY_FEE_BDT[infra])} technical deployment`,
                     ],
                   ] as const).map(([k, title, desc, feeLabel]) => (
@@ -299,14 +305,18 @@ export default function EstimatorPanel({
 
                 {mode === 'direct' && (
                   <div className="mt-3 p-3 rounded-[10px] border border-line-3 bg-paper-2 flex items-center justify-between gap-3 text-xs">
-                    <span>Open Hostinger using our partner link. The plan price is unchanged; we may earn a commission:</span>
+                    <span>
+                      {partnerLinkActive
+                        ? 'Use our tracked partner link. Your price is unchanged; the studio may earn a referral commission.'
+                        : 'View Hostinger’s official plan details and checkout terms.'}
+                    </span>
                     <a
                       href={infra === 'vps' ? HOSTINGER_VPS_URL : HOSTINGER_AFFILIATE_URL}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={partnerLinkActive ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
                       className="text-red font-bold hover:underline inline-flex items-center gap-1 shrink-0"
                     >
-                      Open Hostinger <ExternalLink size={12} />
+                      {partnerLinkActive ? 'Partner link' : 'View plans'} <ExternalLink size={12} />
                     </a>
                   </div>
                 )}
@@ -314,7 +324,7 @@ export default function EstimatorPanel({
                 <p className="est-note est-note--deploy">
                   <Rocket size={13} aria-hidden />
                   {mode === 'managed'
-                    ? `We arrange the server at Hostinger’s published price (${M(totals.serverAnnualUsd, totals.serverAnnualBdt)} for ${years} yr). The separate setup and term-management fee is ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)}.`
+              ? `The studio arranges the server at Hostinger’s published price (${M(totals.serverAnnualUsd, totals.serverAnnualBdt)} for ${years} yr). The separate setup and term-management fee is ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)}.`
                     : `You pay Hostinger directly for the server (${M(totals.serverAnnualUsd, totals.serverAnnualBdt)} for ${years} yr). Deployment is a separate ${M(totals.serviceFeeUsd, totals.serviceFeeBdt)} service.`}
                 </p>
               </>
@@ -408,7 +418,7 @@ export default function EstimatorPanel({
                 Email <ArrowUpRight size={12} />
               </a>
               {mode === 'direct' && infra !== 'none' && (
-                <a href={infra === 'vps' ? HOSTINGER_VPS_URL : HOSTINGER_AFFILIATE_URL} target="_blank" rel="noopener noreferrer">
+                <a href={infra === 'vps' ? HOSTINGER_VPS_URL : HOSTINGER_AFFILIATE_URL} target="_blank" rel={partnerLinkActive ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}>
                   Hostinger <ArrowUpRight size={12} />
                 </a>
               )}

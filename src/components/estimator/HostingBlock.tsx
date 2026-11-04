@@ -5,6 +5,8 @@ import {
   DIRECT_DEPLOY_FEE_BDT,
   DIRECT_DEPLOY_FEE_USD,
   HOSTINGER_AFFILIATE_URL,
+  HOSTINGER_WEB_PARTNER_ACTIVE,
+  HOSTINGER_VPS_PARTNER_ACTIVE,
   HOSTINGER_VPS_URL,
   INFRA_PLANS,
   MANAGED_SERVICE_FEE_BDT,
@@ -26,6 +28,7 @@ export default function HostingBlock({
   const M = (usd: number, bdt: number) => money(Math.round(usd), Math.round(bdt), currency);
   const M2 = (usd: number, bdt: number) => money2(usd, bdt, currency);
 
+  const partnerActive = kind === 'vps' ? HOSTINGER_VPS_PARTNER_ACTIVE : HOSTINGER_WEB_PARTNER_ACTIVE;
   const managedFee = (k: InfraKind) => M(MANAGED_SERVICE_FEE_USD[k], MANAGED_SERVICE_FEE_BDT[k]);
   const directFee = (k: InfraKind) => M(DIRECT_DEPLOY_FEE_USD[k], DIRECT_DEPLOY_FEE_BDT[k]);
 
@@ -110,7 +113,7 @@ export default function HostingBlock({
                 <a
                   href={kind === 'vps' ? HOSTINGER_VPS_URL : HOSTINGER_AFFILIATE_URL}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={partnerActive ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
                   className="text-xs font-semibold text-ink hover:text-red inline-flex items-center gap-1"
                 >
                   View on Hostinger <ExternalLink size={12} />
@@ -143,17 +146,17 @@ export default function HostingBlock({
         </div>
 
         <div className="grid gap-5 mt-5 md:grid-cols-2">
-          {/* Choice A: Rymthos-managed setup */}
+          {/* Choice A: studio-managed setup */}
           <div className="p-5 rounded-[12px] border-2 border-ink bg-white shadow-[3px_3px_0_0_#181818] flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red text-white text-xs font-bold">A</span>
-                <strong className="font-display text-base font-bold text-ink">Have Rymthos arrange and manage hosting</strong>
+                <strong className="font-display text-base font-bold text-ink">Have the studio handle setup &amp; renewals</strong>
               </div>
               <span className="mt-1.5 inline-block text-[11px] font-mono text-red font-semibold">Recommended for total peace of mind</span>
               
               <p className="mt-3 text-xs leading-relaxed text-mut">
-                <strong>One setup, handled for you.</strong> The selected Hostinger plan is arranged at its published price, the domain is connected, SSL and DNS configured, the site deployed, and renewal dates tracked for the prepaid term.
+                <strong>One setup, handled for you.</strong> We arrange the selected Hostinger plan at its published price, connect your domain, configure SSL and DNS, deploy the site, and track renewal dates for the prepaid term.
               </p>
               <p className="mt-2 text-xs text-ink font-semibold">
                 The server plan is billed at cost. A separate service fee covers setup and management for the selected term.
@@ -175,7 +178,9 @@ export default function HostingBlock({
               <span className="mt-1.5 inline-block text-[11px] font-mono text-mut font-semibold">Direct account control</span>
               
               <p className="mt-3 text-xs leading-relaxed text-mut">
-                You purchase in your own Hostinger account at the displayed price. We may earn a referral commission if you use the studio partner link, at no extra cost. We then handle deployment for the listed setup fee.
+                {partnerActive
+                  ? 'You purchase in your own Hostinger account at the displayed price. We may earn a referral commission if you use our partner link, at no extra cost. We handle deployment for the listed setup fee.'
+                  : 'You purchase in your own Hostinger account at the displayed price. Your account and billing stay in your name. We handle deployment for the listed setup fee.'}
               </p>
               <p className="mt-2 text-xs text-ink font-semibold">
                 You manage your own billing renewals directly with Hostinger.
