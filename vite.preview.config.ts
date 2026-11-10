@@ -8,7 +8,15 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile({ removeViteModuleLoader: true })],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'seo-verification-tags',
+      transformIndexHtml: (html) => html.replace('<!--SEO_VERIFICATION-->', ''),
+    },
+    viteSingleFile({ removeViteModuleLoader: true }),
+  ],
   publicDir: false,
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },

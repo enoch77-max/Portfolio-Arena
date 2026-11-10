@@ -1,0 +1,62 @@
+{
+  "updated": "2026-11-10T21:54:11.350Z",
+  "publisher": "Rymthos Dev",
+  "pages": [
+    {
+      "url": "https://rymthos.dev/services/website-development",
+      "markdown": "https://rymthos.dev/services/website-development.md",
+      "type": "service",
+      "title": "Custom Website Development from $180 | Rymthos Dev",
+      "description": "Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180."
+    },
+    {
+      "url": "https://rymthos.dev/services/flutter-app-development",
+      "markdown": "https://rymthos.dev/services/flutter-app-development.md",
+      "type": "service",
+      "title": "Flutter App Development for Android & iOS | Rymthos Dev",
+      "description": "Flutter app development for Android and iOS from one codebase. Offline-first MVPs, authentication, API integration and store-submission guidance from $350."
+    },
+    {
+      "url": "https://rymthos.dev/services/ai-automation",
+      "markdown": "https://rymthos.dev/services/ai-automation.md",
+      "type": "service",
+      "title": "AI Chatbot & Workflow Automation Services | Rymthos Dev",
+      "description": "Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup."
+    },
+    {
+      "url": "https://rymthos.dev/services/ecommerce-development",
+      "markdown": "https://rymthos.dev/services/ecommerce-development.md",
+      "type": "service",
+      "title": "E-Commerce Website Development from $450 | Rymthos Dev",
+      "description": "Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450."
+    },
+    {
+      "url": "https://rymthos.dev/guides/flutter-app-cost",
+      "markdown": "https://rymthos.dev/guides/flutter-app-cost.md",
+      "type": "guide",
+      "title": "Flutter App Development Cost in 2026: Pricing Guide | Rymthos Dev",
+      "description": "A practical Flutter app cost guide: MVP and dual-platform starting prices, the features that change cost, provider fees and how to reduce your first-release budget."
+    },
+    {
+      "url": "https://rymthos.dev/guides/website-cost",
+      "markdown": "https://rymthos.dev/guides/website-cost.md",
+      "type": "guide",
+      "title": "Website Development Cost: Packages, Hosting & Add-Ons | Rymthos Dev",
+      "description": "Understand website development cost: package prices, hosting terms, optional add-ons and the scope decisions that change your quote. Transparent USD and BDT examples."
+    },
+    {
+      "url": "https://rymthos.dev/work/100toolcrate",
+      "markdown": "https://rymthos.dev/work/100toolcrate.md",
+      "type": "case-study",
+      "title": "100ToolCrate Case Study: 100+ Browser Tools | Rymthos Dev",
+      "description": "How 100ToolCrate delivers more than 100 free developer, designer and student utilities in the browser, with no signup and no file upload requirement."
+    },
+    {
+      "url": "https://rymthos.dev/work/salah-companion",
+      "markdown": "https://rymthos.dev/work/salah-companion.md",
+      "type": "case-study",
+      "title": "Salah Companion Flutter Case Study | Rymthos Dev",
+      "description": "A technical case study of Salah Companion: offline prayer times, Qibla compass, Tasbih counter and Android widgets built with Flutter, with publicly inspectable source."
+    }
+  ]
+}

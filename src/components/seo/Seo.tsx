@@ -3,6 +3,7 @@ import { Head } from 'vite-react-ssg';
 import { allServices } from '../../data/servicesData';
 import { FAQ_ITEMS } from '../../data/faq';
 import type { RouteView } from '../../types';
+import type { LandingPage } from '../../content/landingPages';
 
 const SITE_URL = 'https://rymthos.dev';
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -12,12 +13,15 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/#founder`;
 
-const HOME_TITLE = 'Rymthos Dev — Websites, Small Apps & Practical AI Workflows';
+const HOME_TITLE = 'Web Development, Mobile Apps & AI Automation Studio | Rymthos Dev';
 const HOME_DESCRIPTION =
-  'Independent product studio building focused websites, apps, online stores and practical AI workflows. Written scope, fixed pricing, full code ownership.';
-const SERVICES_TITLE = 'Web, App & AI Workflow Services — Rymthos Dev';
+  'Custom website design, Flutter app development and AI chatbot & workflow automation from $180. Fixed prices, 50/50 milestones, full code ownership. Bangladesh-based, working worldwide.';
+const SERVICES_TITLE = 'Services & Pricing: Websites, E-Commerce, Apps & AI Automation | Rymthos Dev';
 const SERVICES_DESCRIPTION =
-  'Compare starting scopes and prices for websites, apps, online stores, and human-reviewed AI workflow pilots.';
+  'Starting prices for custom websites, online stores, Flutter mobile apps, SaaS MVPs and AI chatbots, voice agents and workflow automation. Fixed scope, quoted in writing.';
+const BUILDER_TITLE = 'Project Builder — Configure & Price Your Build | Rymthos Dev';
+const BUILDER_DESCRIPTION =
+  'Pick your package, answer three scope questions, add power-ups, choose hosting and care — live discounted pricing, agency comparison, one-tap project brief.';
 
 const websiteSchema = {
   '@type': 'WebSite',
@@ -41,10 +45,27 @@ const organizationSchema = {
     '@type': 'Person',
     '@id': FOUNDER_ID,
     name: 'Md. Billal Hossain',
-    jobTitle: 'Founder of Rymthos Dev',
+    jobTitle: 'Founder & Lead Engineer',
+    worksFor: { '@id': ORGANIZATION_ID },
     url: `${SITE_URL}/`,
-    sameAs: ['https://github.com/enoch77-max', 'https://wa.me/966571876846'],
+    image: `${SITE_URL}/photo.jpg`,
+    sameAs: ['https://github.com/enoch77-max'],
   },
+  sameAs: ['https://github.com/enoch77-max'],
+  slogan: 'Built to work.',
+  foundingDate: '2024',
+  address: { '@type': 'PostalAddress', addressCountry: 'BD' },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: 'contact@rymthos.dev',
+      availableLanguage: ['en', 'bn', 'ar'],
+      areaServed: 'Worldwide',
+    },
+  ],
+  currenciesAccepted: 'USD, BDT',
+  paymentAccepted: 'Bank transfer, bKash, Nagad, Stripe, PayPal',
   email: 'contact@rymthos.dev',
   telephone: '+8801400788738',
   areaServed: 'Worldwide',
@@ -77,11 +98,35 @@ const organizationSchema = {
 const faqSchema = {
   '@type': 'FAQPage',
   '@id': `${SITE_URL}/#faq`,
-  mainEntity: FAQ_ITEMS.map(({ q, a }) => ({
+  mainEntity: FAQ_ITEMS.map(({ q, long: a }) => ({
     '@type': 'Question',
     name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
+};
+
+const builderSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/builder#webpage`,
+      url: `${SITE_URL}/builder`,
+      name: BUILDER_TITLE,
+      description: BUILDER_DESCRIPTION,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORGANIZATION_ID },
+      inLanguage: 'en-US',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Project builder', item: `${SITE_URL}/builder` },
+        ],
+      },
+    },
+    organizationSchema,
+  ],
 };
 
 const homeSchema = {
@@ -164,6 +209,86 @@ const servicesSchema = {
   ],
 };
 
+function buildLandingSchema(page: LandingPage) {
+  const canonical = `${SITE_URL}${page.path}`;
+  const webpageId = `${canonical}#webpage`;
+  const breadcrumbId = `${canonical}#breadcrumb`;
+  const isService = page.kind === 'service';
+  const parent = page.kind === 'case-study' ? `${SITE_URL}/#work` : `${SITE_URL}/services`;
+  const primaryEntity = isService
+    ? {
+        '@type': 'Service',
+        '@id': `${canonical}#service`,
+        name: page.title,
+        description: page.description,
+        serviceType: page.eyebrow,
+        provider: { '@id': ORGANIZATION_ID },
+        areaServed: 'Worldwide',
+        ...(page.price
+          ? {
+              offers: {
+                '@type': 'Offer',
+                price: String(page.price.usd),
+                priceCurrency: 'USD',
+                url: canonical,
+                description: `${page.price.label} — starting scope, final quote agreed in writing`,
+              },
+            }
+          : {}),
+      }
+    : {
+        '@type': 'Article',
+        '@id': `${canonical}#article`,
+        headline: page.title,
+        description: page.description,
+        image: OG_IMAGE,
+        author: { '@id': ORGANIZATION_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntityOfPage: { '@id': webpageId },
+        datePublished: '2026-11-05',
+        dateModified: '2026-11-05',
+        about: page.eyebrow,
+      };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': webpageId,
+        url: canonical,
+        name: page.metaTitle,
+        description: page.description,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': isService ? `${canonical}#service` : `${canonical}#article` },
+        breadcrumb: { '@id': breadcrumbId },
+        primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE, width: 1200, height: 630 },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': breadcrumbId,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: page.kind === 'case-study' ? 'Work' : 'Services', item: parent },
+          { '@type': 'ListItem', position: 3, name: page.eyebrow, item: canonical },
+        ],
+      },
+      primaryEntity,
+      {
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: page.faqs.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      },
+      organizationSchema,
+    ],
+  };
+}
+
 /**
  * react-helmet-async 1.3.0 (bundled with vite-react-ssg) does not apply head
  * updates under React 19, so keep it for static generation and update the
@@ -212,7 +337,9 @@ function syncHead(
   title: string,
   description: string,
   canonical: string,
-  schema: Record<string, unknown>
+  schema: Record<string, unknown>,
+  noindex = false,
+  markdownPath = '/index.md'
 ) {
   document.title = title;
 
@@ -222,7 +349,7 @@ function syncHead(
     [
       'name',
       'robots',
-      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+      (noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
     ],
     ['property', 'og:type', 'website'],
     ['property', 'og:site_name', 'Rymthos Dev'],
@@ -253,7 +380,9 @@ function syncHead(
   upsertLink('api-catalog', '/.well-known/api-catalog', 'application/linkset+json');
   upsertLink('service-desc', '/api/openapi.json', 'application/json');
   upsertLink('service-doc', '/llms.txt', 'text/plain');
-  upsertLink('describedby', '/index.md', 'text/markdown');
+  upsertLink('describedby', markdownPath, 'text/markdown');
+  upsertLink('alternate', '/feed.xml', 'application/rss+xml');
+  upsertLink('me', 'https://github.com/enoch77-max');
 
   const scripts = Array.from(
     document.head.querySelectorAll<HTMLScriptElement>('script[data-seo="jsonld"]')
@@ -270,16 +399,19 @@ function syncHead(
   for (const duplicate of scripts) duplicate.remove();
 }
 
-export default function Seo({ view }: { view: RouteView }) {
+export default function Seo({ view, page }: { view: RouteView; page?: LandingPage }) {
   const isServices = view === 'services';
-  const title = isServices ? SERVICES_TITLE : HOME_TITLE;
-  const description = isServices ? SERVICES_DESCRIPTION : HOME_DESCRIPTION;
-  const canonical = isServices ? `${SITE_URL}/services` : `${SITE_URL}/`;
-  const schema = isServices ? servicesSchema : homeSchema;
+  const notFound = view === 'not-found';
+  const isBuilder = view === 'builder';
+  const title = notFound ? 'Page not found | Rymthos Dev' : page ? page.metaTitle : isServices ? SERVICES_TITLE : isBuilder ? BUILDER_TITLE : HOME_TITLE;
+  const description = notFound ? 'The requested page could not be found. Browse Rymthos Dev services and project guides.' : page ? page.description : isServices ? SERVICES_DESCRIPTION : isBuilder ? BUILDER_DESCRIPTION : HOME_DESCRIPTION;
+  const canonical = page ? `${SITE_URL}${page.path}` : isServices ? `${SITE_URL}/services` : isBuilder ? `${SITE_URL}/builder` : `${SITE_URL}/`;
+  const schema = page ? buildLandingSchema(page) : isServices ? servicesSchema : isBuilder ? builderSchema : homeSchema;
+  const markdownPath = page ? `${page.path}.md` : isServices ? '/services.md' : '/index.md';
 
   useEffect(() => {
-    syncHead(title, description, canonical, schema);
-  }, [title, description, canonical, schema]);
+    syncHead(title, description, canonical, schema, notFound, markdownPath);
+  }, [title, description, canonical, schema, notFound, markdownPath]);
 
   // Helmet handles the static build. On the client, syncHead keeps the head in
   // step with routing without depending on the broken React 19 integration.
@@ -292,7 +424,7 @@ export default function Seo({ view }: { view: RouteView }) {
       <meta name="author" content="Rymthos Dev" />
       <meta
         name="robots"
-        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        content={notFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
       />
       <link rel="canonical" href={canonical} />
 
@@ -320,7 +452,9 @@ export default function Seo({ view }: { view: RouteView }) {
       <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog" />
       <link rel="service-desc" type="application/json" href="/api/openapi.json" />
       <link rel="service-doc" href="/llms.txt" type="text/plain" />
-      <link rel="describedby" href="/index.md" type="text/markdown" />
+      <link rel="describedby" href={markdownPath} type="text/markdown" />
+      <link rel="alternate" type="application/rss+xml" title="Rymthos Dev guides and case studies" href="/feed.xml" />
+      <link rel="me" href="https://github.com/enoch77-max" />
 
       <script type="application/ld+json" data-seo="jsonld">{JSON.stringify(schema)}</script>
     </Head>

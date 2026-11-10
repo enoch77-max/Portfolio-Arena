@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Rymthos Dev — services, cost guides and case studies</title>
+  <link>https://rymthos.dev</link>
+  <description>Technical service breakdowns, transparent cost guides and public project case studies.</description>
+  <lastBuildDate>Tue, 10 Nov 2026 21:54:11 GMT</lastBuildDate>
+    <item>
+      <title>Custom Website Development from $180 | Rymthos Dev</title>
+      <link>https://rymthos.dev/services/website-development</link>
+      <guid isPermaLink="true">https://rymthos.dev/services/website-development</guid>
+      <description>Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180.</description>
+    </item>
+    <item>
+      <title>Flutter App Development for Android &amp; iOS | Rymthos Dev</title>
+      <link>https://rymthos.dev/services/flutter-app-development</link>
+      <guid isPermaLink="true">https://rymthos.dev/services/flutter-app-development</guid>
+      <description>Flutter app development for Android and iOS from one codebase. Offline-first MVPs, authentication, API integration and store-submission guidance from $350.</description>
+    </item>
+    <item>
+      <title>AI Chatbot &amp; Workflow Automation Services | Rymthos Dev</title>
+      <link>https://rymthos.dev/services/ai-automation</link>
+      <guid isPermaLink="true">https://rymthos.dev/services/ai-automation</guid>
+      <description>Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup.</description>
+    </item>
+    <item>
+      <title>E-Commerce Website Development from $450 | Rymthos Dev</title>
+      <link>https://rymthos.dev/services/ecommerce-development</link>
+      <guid isPermaLink="true">https://rymthos.dev/services/ecommerce-development</guid>
+      <description>Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450.</description>
+    </item>
+    <item>
+      <title>Flutter App Development Cost in 2026: Pricing Guide | Rymthos Dev</title>
+      <link>https://rymthos.dev/guides/flutter-app-cost</link>
+      <guid isPermaLink="true">https://rymthos.dev/guides/flutter-app-cost</guid>
+      <description>A practical Flutter app cost guide: MVP and dual-platform starting prices, the features that change cost, provider fees and how to reduce your first-release budget.</description>
+    </item>
+    <item>
+      <title>Website Development Cost: Packages, Hosting &amp; Add-Ons | Rymthos Dev</title>
+      <link>https://rymthos.dev/guides/website-cost</link>
+      <guid isPermaLink="true">https://rymthos.dev/guides/website-cost</guid>
+      <description>Understand website development cost: package prices, hosting terms, optional add-ons and the scope decisions that change your quote. Transparent USD and BDT examples.</description>
+    </item>
+    <item>
+      <title>100ToolCrate Case Study: 100+ Browser Tools | Rymthos Dev</title>
+      <link>https://rymthos.dev/work/100toolcrate</link>
+      <guid isPermaLink="true">https://rymthos.dev/work/100toolcrate</guid>
+      <description>How 100ToolCrate delivers more than 100 free developer, designer and student utilities in the browser, with no signup and no file upload requirement.</description>
+    </item>
+    <item>
+      <title>Salah Companion Flutter Case Study | Rymthos Dev</title>
+      <link>https://rymthos.dev/work/salah-companion</link>
+      <guid isPermaLink="true">https://rymthos.dev/work/salah-companion</guid>
+      <description>A technical case study of Salah Companion: offline prayer times, Qibla compass, Tasbih counter and Android widgets built with Flutter, with publicly inspectable source.</description>
+    </item>
+</channel></rss>

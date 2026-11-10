@@ -33,3 +33,5 @@ Thumbs.db
 .preview-build/
 
 AGENTS.md
+
+*.zip

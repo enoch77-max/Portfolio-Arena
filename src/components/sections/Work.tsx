@@ -1,37 +1,44 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import SectionHead from '../ui/SectionHead';
 import SectionTitle from '../ui/SectionTitle';
 import salahPreview from '../../assets/salah-companion-preview.webp';
+import { Tile, type DoodleName, type Tone } from '../ui/Doodle';
 
 const Arrow = () => <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M4 12L12 4M12 4H5.5M12 4v6.5" /></svg>;
 
-const PROJECTS = [
+type Fact = [string, DoodleName, Tone];
+
+const PROJECTS: {
+  n: string; title: string; type: string; status: string; summary: string; facts: Fact[]; stack: string;
+  href: string; action: string; secondary?: string; caseStudy: string; visual: 'toolcrate' | 'salah';
+}[] = [
   {
     n: '01',
     title: '100ToolCrate',
     type: 'Web platform',
     status: 'Live',
-    summary: '100+ browser utilities with no signup and no waiting.',
-    facts: ['100+ tools', 'Runs in-browser', 'Zero signup'],
+    summary: '100+ free browser tools. No signup, nothing uploaded.',
+    facts: [['100+ tools', 'layers', 'blue'], ['In-browser', 'bolt', 'yellow'], ['Private', 'lock', 'mint']],
     stack: 'React · TypeScript · Tailwind',
     href: 'https://100toolcrate.com',
-    action: 'Open live product',
-    notes: ['Client-side processing keeps user files private.', 'Route-level loading keeps the first visit fast.', 'Search and keyboard flows make tools easy to find.'],
-    visual: 'toolcrate' as const,
+    action: 'Open live site',
+    caseStudy: '/work/100toolcrate',
+    visual: 'toolcrate',
   },
   {
     n: '02',
     title: 'Salah Companion',
-    type: 'Flutter mobile app',
+    type: 'Flutter app',
     status: 'Published',
-    summary: 'Prayer tools designed to work offline, without ads or trackers.',
-    facts: ['Offline first', 'Google Play', 'Open source'],
+    summary: 'Prayer times that work offline. No ads, no trackers.',
+    facts: [['Offline', 'phone', 'coral'], ['Play Store', 'flag', 'mint'], ['Public source', 'code', 'lilac']],
     stack: 'Flutter · Dart · SQLite',
     href: 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion',
-    action: 'View on Google Play',
+    action: 'Google Play',
     secondary: 'https://github.com/enoch77-max/Salah_Companion',
-    notes: ['Prayer calculations happen locally on the device.', 'Published through Google Play review.', 'Public source is available for technical inspection.'],
-    visual: 'salah' as const,
+    caseStudy: '/work/salah-companion',
+    visual: 'salah',
   },
 ];
 
@@ -39,12 +46,12 @@ export default function Work() {
   return (
     <section id="work" className="sec">
       <div className="shell">
-        <SectionHead index="01" label="Selected work" aside="Public products. Real inspection." />
+        <SectionHead index="01" label="Selected work" aside="Live. Inspectable." />
         <SectionTitle
           className="section-intro"
-          lead="Proof you can"
-          accent="open and test."
-          lede="Two independent products. Click through them, inspect the details, and judge the execution yourself."
+          lead="Real products."
+          accent="Open and inspect."
+          lede="Two live products — a web platform and a published Android app — you can open and judge yourself."
         />
 
         <div className="project-list">
@@ -61,18 +68,16 @@ export default function Work() {
                 <span className="project-number">PROJECT {project.n}</span>
                 <h3>{project.title}</h3>
                 <p className="project-summary">{project.summary}</p>
-                <ul className="fact-pills" aria-label="Project facts">
-                  {project.facts.map((fact) => <li key={fact}>{fact}</li>)}
+                <ul className="fact-chips" aria-label="Project facts">
+                  {project.facts.map(([fact, icon, tone]) => <li className="dchip" key={fact}><Tile name={icon} tone={tone} size={22} /><span>{fact}</span></li>)}
                 </ul>
-                <p className="project-stack"><span>Built with</span>{project.stack}</p>
+                <p className="project-stack">{project.stack}</p>
                 <div className="project-actions">
                   <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn-small btn-small--dark">{project.action}<Arrow /></a>
-                  {project.secondary && <a href={project.secondary} target="_blank" rel="noopener noreferrer" className="text-link">Source code <Arrow /></a>}
+                  <Link to={project.caseStudy} className="text-link">Case study <Arrow /></Link>
+                  {project.secondary && <a href={project.secondary} target="_blank" rel="noopener noreferrer" className="text-link">Source <Arrow /></a>}
                 </div>
-                <details className="project-notes">
-                  <summary>Build notes <span>+</span></summary>
-                  <ul>{project.notes.map((note) => <li key={note}>{note}</li>)}</ul>
-                </details>
+
               </div>
             </article>
           ))}
@@ -103,7 +108,7 @@ function ToolCratePreview() {
           <div><span>INPUT</span><code>{tool.input}</code></div>
           <div className="tool-demo__output"><span>OUTPUT · {tool.title}</span><pre>{tool.output}</pre></div>
         </div>
-        <p className="preview-note">Interactive interface preview · not a live tool</p>
+        <p className="preview-note">Interface preview</p>
       </div>
     </div>
   );

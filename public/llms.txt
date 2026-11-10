@@ -1,5 +1,5 @@
 # Rymthos Dev
-> Focused websites, practical AI assistants and workflow automations, e-commerce stores, and mobile/web app MVPs.
+> Web development, Flutter mobile app and AI automation studio. Custom websites from $180, e-commerce from $450, mobile/web app MVPs from $350, AI chatbots and workflow automation from $200. Based in Bangladesh, serving clients worldwide; English, Bengali and Arabic.
 
 Direct studio communication, transparent fixed-scope pricing, 50/50 milestone protection, and full source-code ownership.
 
@@ -8,6 +8,9 @@ Direct studio communication, transparent fixed-scope pricing, 50/50 milestone pr
 - [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
 - [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
+- [Content Index](https://rymthos.dev/.well-known/content-index.json): Machine-readable index of service, guide and case-study pages.
+- [RSS Feed](https://rymthos.dev/feed.xml): New service guides and case studies.
+- [Press & Citation Kit](https://rymthos.dev/press-kit.md): Verified studio facts and public project references.
 
 ## Core Capabilities
 
@@ -17,6 +20,17 @@ Direct studio communication, transparent fixed-scope pricing, 50/50 milestone pr
 - **AI Voice & Booking Receptionists**: 24/7 inbound voice assistants with live calendar booking ($350+ USD).
 - **E-Commerce & POS**: Storefronts with Stripe/PayPal and bKash/Nagad checkout ($450+ USD).
 - **Mobile & Web App MVPs**: Flutter mobile apps and React/Supabase web apps ($350–$800+ USD).
+
+## Service Pages, Cost Guides & Case Studies
+
+- [Custom Website Development from $180 | Rymthos Dev](https://rymthos.dev/services/website-development) — Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180. [Markdown](https://rymthos.dev/services/website-development.md)
+- [Flutter App Development for Android & iOS | Rymthos Dev](https://rymthos.dev/services/flutter-app-development) — Flutter app development for Android and iOS from one codebase. Offline-first MVPs, authentication, API integration and store-submission guidance from $350. [Markdown](https://rymthos.dev/services/flutter-app-development.md)
+- [AI Chatbot & Workflow Automation Services | Rymthos Dev](https://rymthos.dev/services/ai-automation) — Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup. [Markdown](https://rymthos.dev/services/ai-automation.md)
+- [E-Commerce Website Development from $450 | Rymthos Dev](https://rymthos.dev/services/ecommerce-development) — Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450. [Markdown](https://rymthos.dev/services/ecommerce-development.md)
+- [Flutter App Development Cost in 2026: Pricing Guide | Rymthos Dev](https://rymthos.dev/guides/flutter-app-cost) — A practical Flutter app cost guide: MVP and dual-platform starting prices, the features that change cost, provider fees and how to reduce your first-release budget. [Markdown](https://rymthos.dev/guides/flutter-app-cost.md)
+- [Website Development Cost: Packages, Hosting & Add-Ons | Rymthos Dev](https://rymthos.dev/guides/website-cost) — Understand website development cost: package prices, hosting terms, optional add-ons and the scope decisions that change your quote. Transparent USD and BDT examples. [Markdown](https://rymthos.dev/guides/website-cost.md)
+- [100ToolCrate Case Study: 100+ Browser Tools | Rymthos Dev](https://rymthos.dev/work/100toolcrate) — How 100ToolCrate delivers more than 100 free developer, designer and student utilities in the browser, with no signup and no file upload requirement. [Markdown](https://rymthos.dev/work/100toolcrate.md)
+- [Salah Companion Flutter Case Study | Rymthos Dev](https://rymthos.dev/work/salah-companion) — A technical case study of Salah Companion: offline prayer times, Qibla compass, Tasbih counter and Android widgets built with Flutter, with publicly inspectable source. [Markdown](https://rymthos.dev/work/salah-companion.md)
 
 ## Contact Information
 

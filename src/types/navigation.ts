@@ -1,4 +1,4 @@
-export type RouteView = 'home' | 'services';
+export type RouteView = 'home' | 'services' | 'builder' | 'landing' | 'not-found';
 
 export type LegalDoc = 'terms' | 'privacy';
 

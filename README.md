@@ -2,6 +2,10 @@
 
 High-performance engineering portfolio and agency platform built with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Static Site Generation (`vite-react-ssg`).
 
+**Live studio:** [rymthos.dev](https://rymthos.dev) · [Services & pricing](https://rymthos.dev/services) · [Website cost guide](https://rymthos.dev/guides/website-cost) · [Flutter app cost guide](https://rymthos.dev/guides/flutter-app-cost)
+
+Public work: [100ToolCrate case study](https://rymthos.dev/work/100toolcrate) · [Salah Companion Flutter case study](https://rymthos.dev/work/salah-companion)
+
 ---
 
 ## Quick Start

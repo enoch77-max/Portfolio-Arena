@@ -46,7 +46,7 @@ export default function HostingBlock({
         </div>
         {onEstimate && (
           <button type="button" className="btn-small btn-small--dark shrink-0" onClick={onEstimate}>
-            Configure in estimator <ArrowUpRight size={14} aria-hidden />
+            Price it in the builder <ArrowUpRight size={14} aria-hidden />
           </button>
         )}
       </div>
@@ -124,7 +124,7 @@ export default function HostingBlock({
                     onClick={onEstimate}
                     className="text-xs font-bold text-red hover:underline"
                   >
-                    Select in estimator →
+                    Configure in builder →
                   </button>
                 )}
               </div>

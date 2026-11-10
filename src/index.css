@@ -174,7 +174,10 @@ body,
 #root {
   max-width: 100vw;
   width: 100%;
-  overflow-x: hidden;
+  /* `clip`, not `hidden`: hidden forces overflow-y to `auto`, which turns body
+     and #root into scroll containers and silently disables position: sticky
+     for everything inside them (progress bar, filter bars, side panels). */
+  overflow-x: clip;
 }
 
 body {
@@ -586,7 +589,7 @@ body {
     scroll-behavior: auto !important;
   }
   .hero-title-line,
-  .reveal-ready [data-reveal]:not(.is-in),
+  .reveal-ready [data-reveal]:not([data-revealed]),
   .reveal-ready [data-reveal='lines'] > span {
     opacity: 1 !important;
     transform: none !important;
@@ -618,7 +621,7 @@ body {
 /* =============================================================================
    MOTION — restrained entrances and a single progress cue
    ============================================================================= */
-.reveal-ready [data-reveal]:not(.is-in) {
+.reveal-ready [data-reveal]:not([data-revealed]) {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
 }
@@ -637,7 +640,7 @@ body {
   transform: translate3d(0, 0.45em, 0);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-ready [data-reveal='lines'].is-in > span {
+.reveal-ready [data-reveal='lines'][data-revealed] > span {
   transform: none;
 }
 .reveal-ready [data-reveal='lines'] > span:nth-child(2) {
@@ -662,7 +665,7 @@ body {
 .band-ink .sec-head::after {
   background: rgba(250, 250, 250, 0.2);
 }
-.sec-head[data-reveal]:not(.is-in)::after {
+.sec-head[data-reveal]:not([data-revealed])::after {
   transform: scaleX(0);
 }
 .scroll-bar {
@@ -891,7 +894,6 @@ body {
   width: clamp(272px, 80vw, 360px);
   height: 548px;
   transform-style: preserve-3d;
-  will-change: transform, opacity;
   cursor: pointer;
 }
 .offer-card.is-active {
@@ -904,17 +906,26 @@ body {
   flex-direction: column;
   overflow: hidden;
   padding: 20px 20px 18px;
-  border: 2.5px solid #181818;
-  border-radius: 24px;
+  /* A solid stroke and inner highlight keep the card edge legible at every size. */
+  border: 3px solid #181818;
+  border-radius: 18px;
   background: var(--c-bg);
   color: var(--c-fg);
-  box-shadow: 8px 8px 0 #181818;
+  box-shadow:
+    6px 6px 0 #181818,
+    inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
   transition:
     box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .offer-card.is-active .offer-card__inner {
-  box-shadow: 12px 14px 0 #181818, 0 40px 80px -30px rgba(24, 24, 24, 0.38);
+  box-shadow:
+    9px 9px 0 #181818,
+    0 34px 60px -34px rgba(24, 24, 24, 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16);
 }
 .offer-card.is-active:hover .offer-card__inner {
   translate: 0 -5px;
@@ -932,11 +943,14 @@ body {
 .offer-card.is-active:hover .offer-card__glare {
   opacity: 1;
 }
-.offer-card__veil {
+/* Neighbour dimming is painted inside the card surface rather than as an
+   independent overlay element, keeping the card's layer tree simple. */
+.offer-card__inner::after {
+  content: '';
   position: absolute;
   inset: 0;
-  border-radius: 24px;
-  background: #0d0d0d;
+  border-radius: inherit;
+  background: rgb(13 13 13 / var(--veil, 0));
   pointer-events: none;
 }
 .offer-badge {
@@ -947,7 +961,7 @@ body {
   color: #181818;
   box-shadow: 2px 2px 0 #181818;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1037,7 +1051,7 @@ body {
 /* The miniature website previews are lightweight CSS rather than extra images. */
 .om {
   overflow: hidden;
-  border: 1.5px solid #181818;
+  border: 2px solid #181818;
   border-radius: 13px;
   background: var(--om-surface);
   box-shadow: 3px 3px 0 rgba(24, 24, 24, 0.8);
@@ -1060,7 +1074,7 @@ body {
 .om-dot:first-child { background: #e33225; }
 .om-dot:nth-child(2) { background: #ffcf3a; }
 .om-url {
-  height: 12px;
+  height: 13px;
   flex: 1;
   overflow: hidden;
   margin-left: 6px;
@@ -1069,13 +1083,15 @@ body {
   background: #f2f2f2;
   color: #717171;
   font-family: var(--font-mono);
-  font-size: 7px;
-  line-height: 12px;
+  font-size: 8px;
+  line-height: 13px;
   white-space: nowrap;
 }
 .om-body { height: 150px; }
 .om-anim { animation-play-state: paused !important; }
-.offer-card.is-active .om-anim { animation-play-state: running !important; }
+.offers-sec.is-onscreen .offer-card.is-active .om-anim { animation-play-state: running !important; }
+.offer-card.is-active .offer-badge { animation-play-state: paused; }
+.offers-sec.is-onscreen .offer-card.is-active .offer-badge { animation-play-state: running; }
 .om-pulse { animation: omPulse 1.8s ease-in-out infinite; }
 @keyframes omPulse {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227, 50, 37, 0.45); }
@@ -1749,45 +1765,47 @@ body {
   pointer-events: none;
   overflow: hidden;
 }
+/* Soft colour fields are painted as radial gradients that are already soft, so
+   there is no per-frame Gaussian blur. The drift is a cheap, slow transform on
+   a tiny layer. */
 .hero-aurora span {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.5;
+  opacity: 0.85;
   will-change: transform;
 }
 .hero-aurora span:nth-child(1) {
-  width: 46vw;
-  height: 46vw;
-  left: -8vw;
-  top: -6vw;
-  background: radial-gradient(circle, rgba(227, 50, 37, 0.32), transparent 65%);
-  animation: auroraA 18s ease-in-out infinite alternate;
+  width: 60vw;
+  height: 60vw;
+  left: -16vw;
+  top: -14vw;
+  background: radial-gradient(circle, rgba(227, 50, 37, 0.17) 0%, rgba(227, 50, 37, 0.06) 38%, transparent 66%);
+  animation: auroraA 24s ease-in-out infinite alternate;
 }
 .hero-aurora span:nth-child(2) {
-  width: 40vw;
-  height: 40vw;
-  right: -10vw;
-  top: 4vw;
-  background: radial-gradient(circle, rgba(255, 207, 58, 0.35), transparent 65%);
-  animation: auroraB 22s ease-in-out infinite alternate;
+  width: 54vw;
+  height: 54vw;
+  right: -18vw;
+  top: 0;
+  background: radial-gradient(circle, rgba(255, 207, 58, 0.22) 0%, rgba(255, 207, 58, 0.07) 38%, transparent 66%);
+  animation: auroraB 28s ease-in-out infinite alternate;
 }
 .hero-aurora span:nth-child(3) {
-  width: 34vw;
-  height: 34vw;
-  left: 30vw;
-  top: 18vw;
-  background: radial-gradient(circle, rgba(43, 68, 255, 0.16), transparent 65%);
-  animation: auroraA 26s ease-in-out infinite alternate-reverse;
+  width: 46vw;
+  height: 46vw;
+  left: 26vw;
+  top: 16vw;
+  background: radial-gradient(circle, rgba(43, 68, 255, 0.1) 0%, rgba(43, 68, 255, 0.03) 40%, transparent 66%);
+  animation: auroraA 32s ease-in-out infinite alternate-reverse;
 }
 @keyframes auroraA {
   to {
-    transform: translate3d(8vw, 5vw, 0) scale(1.15);
+    transform: translate3d(6vw, 4vw, 0);
   }
 }
 @keyframes auroraB {
   to {
-    transform: translate3d(-9vw, 7vw, 0) scale(0.9);
+    transform: translate3d(-7vw, 5vw, 0);
   }
 }
 .hero-grid {
@@ -1818,14 +1836,13 @@ body {
   from {
     opacity: 0;
     transform: translate3d(0, 0.55em, 0) rotate(7deg) scale(0.92);
-    filter: blur(5px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
+
 .word-rotor {
   display: inline-grid;
   vertical-align: bottom;

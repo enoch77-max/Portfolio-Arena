@@ -281,6 +281,20 @@ export async function onRequest(context: EventContext): Promise<Response> {
     newHeaders.set('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
   }
 
+  // Baseline hardening for every HTML/static response. CSP is intentionally
+  // not set here: the app inlines its own scripts/styles and loads fonts as
+  // data URIs in the single-file preview, so a strict policy would need
+  // per-deploy nonces to be safe.
+  const hardening: Record<string, string> = {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  };
+  for (const [k, v] of Object.entries(hardening)) {
+    if (!newHeaders.has(k)) newHeaders.set(k, v);
+  }
+
   // Advertise machine-readable discovery links per RFC 8288 & RFC 9727
   const existingLink = newHeaders.get('Link');
   const agentLinks = [

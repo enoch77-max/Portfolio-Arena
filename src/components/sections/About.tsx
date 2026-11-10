@@ -1,12 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import { WA_NUMBER } from '../../lib/lead';
 import SectionHead from '../ui/SectionHead';
+import { Tile } from '../ui/Doodle';
 
 export default function About() {
   return (
     <section id="about" className="sec about-section">
       <div className="shell">
-        <SectionHead index="05" label="The studio" aside="Independent. Accountable. Clear." />
+        <SectionHead index="05" label="The studio" aside="Independent. Accountable." />
       </div>
       <div className="shell about-grid" data-reveal>
         <div className="founder-photo">
@@ -15,19 +16,18 @@ export default function About() {
         </div>
 
         <div className="founder-copy">
-          <h2 className="t-h2">A product studio.<br /><span className="text-red">Built around ownership.</span></h2>
-          <p className="founder-lede">An independent product studio built around clear scope, careful design, and complete ownership.</p>
-          <p className="t-body">We combine product design, modern development and AI-assisted workflows, and stay accountable for the plan, quality checks, and handover. When an agreed scope calls for specialist skills, additional collaborators can contribute within the same delivery process.</p>
+          <h2 className="t-h2">A small studio.<br /><span className="text-red">Full accountability.</span></h2>
+          <p className="founder-lede">Web development, app development and AI workflows from <b className="hl hl--yellow">one accountable team</b> in Bangladesh, working with clients worldwide.</p>
 
           <dl className="founder-proof">
-            <div><dt>Public products</dt><dd>2 live</dd></div>
-            <div><dt>Mobile release</dt><dd>Google Play</dd></div>
-            <div><dt>Typical reply</dt><dd>Within 1 day</dd></div>
+            <div className="tone-blue"><Tile name="rocket" tone="blue" size={32} /><dd>2 live</dd><dt>Public products</dt></div>
+            <div className="tone-mint"><Tile name="phone" tone="mint" size={32} /><dd>Google Play</dd><dt>Published app</dt></div>
+            <div className="tone-coral"><Tile name="clock" tone="coral" size={32} /><dd>1 day</dd><dt>Typical reply</dt></div>
           </dl>
 
           <div className="founder-links">
-            <a href="https://github.com/enoch77-max" target="_blank" rel="noopener noreferrer" className="text-link">Inspect public code <ArrowUpRight size={14} /></a>
-            <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" className="text-link">Contact the studio <ArrowUpRight size={14} /></a>
+            <a href="https://github.com/enoch77-max" target="_blank" rel="noopener noreferrer" className="text-link">Public code <ArrowUpRight size={14} /></a>
+            <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" className="text-link">Message us <ArrowUpRight size={14} /></a>
           </div>
         </div>
       </div>

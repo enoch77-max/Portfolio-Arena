@@ -18,13 +18,21 @@ const BDT_RATE = 115;
 export const toBdt = (usd: number) => Math.round((usd * BDT_RATE) / 50) * 50;
 
 /** Add your live Hostinger partner URLs at build time when the account is ready. */
-const env = (import.meta as ImportMeta & { env?: Record<string, string> }).env ?? {};
-export const HOSTINGER_WEB_PARTNER_ACTIVE = Boolean(env.VITE_HOSTINGER_WEB?.trim());
-export const HOSTINGER_VPS_PARTNER_ACTIVE = Boolean(env.VITE_HOSTINGER_VPS?.trim());
-export const HOSTINGER_AFFILIATE_URL =
-  env.VITE_HOSTINGER_WEB || 'https://www.hostinger.com/web-hosting';
-export const HOSTINGER_VPS_URL =
-  env.VITE_HOSTINGER_VPS || 'https://www.hostinger.com/vps-hosting';
+const partnerUrl = (value: string | undefined) => {
+  const url = (value ?? '').trim();
+  if (!url) return '';
+  try {
+    return new URL(url).protocol === 'https:' ? url : '';
+  } catch {
+    return '';
+  }
+};
+const HOSTINGER_WEB_PARTNER = partnerUrl(import.meta.env.VITE_HOSTINGER_WEB);
+const HOSTINGER_VPS_PARTNER = partnerUrl(import.meta.env.VITE_HOSTINGER_VPS);
+export const HOSTINGER_WEB_PARTNER_ACTIVE = Boolean(HOSTINGER_WEB_PARTNER);
+export const HOSTINGER_VPS_PARTNER_ACTIVE = Boolean(HOSTINGER_VPS_PARTNER);
+export const HOSTINGER_AFFILIATE_URL = HOSTINGER_WEB_PARTNER || 'https://www.hostinger.com/web-hosting';
+export const HOSTINGER_VPS_URL = HOSTINGER_VPS_PARTNER || 'https://www.hostinger.com/vps-hosting';
 
 export type BuildType = 'website' | 'ai' | 'ecommerce' | 'mobile' | 'webapp';
 
@@ -43,7 +51,7 @@ export const BUILD_TYPES: {
   {
     id: 'website',
     label: 'Website',
-    blurb: 'Landing page, personal brand, or company website',
+    blurb: 'Landing, brand or company site',
     tiers: [
       { name: 'Launch Page', usd: 180, bdt: 20000 },
       { name: 'Business Hub', usd: 350, bdt: 40000 },
@@ -52,7 +60,7 @@ export const BUILD_TYPES: {
   {
     id: 'ai',
     label: 'AI & automation',
-    blurb: 'Chat concierge, workflow autopilot, or voice booking',
+    blurb: 'Chat, workflow or voice booking',
     tiers: [
       { name: 'AI Concierge', usd: 200, bdt: 23000 },
       { name: 'AI Autopilot', usd: 250, bdt: 28000 },
@@ -62,7 +70,7 @@ export const BUILD_TYPES: {
   {
     id: 'ecommerce',
     label: 'Online store',
-    blurb: 'Product catalogue, checkout, and order workflow',
+    blurb: 'Catalog, checkout, orders',
     tiers: [
       { name: 'Starter Store', usd: 450, bdt: 50000 },
       { name: 'Store + AI Catalogue', usd: 600, bdt: 68000 },
@@ -71,7 +79,7 @@ export const BUILD_TYPES: {
   {
     id: 'mobile',
     label: 'Mobile app',
-    blurb: 'Flutter app for Android & iOS from one codebase',
+    blurb: 'Flutter · Android + iOS',
     tiers: [
       { name: 'Mobile MVP', usd: 350, bdt: 40000 },
       { name: 'Dual Mobile (iOS + Android)', usd: 800, bdt: 90000 },
@@ -80,7 +88,7 @@ export const BUILD_TYPES: {
   {
     id: 'webapp',
     label: 'Web app / SaaS',
-    blurb: 'Client dashboard, custom portal, or SaaS MVP',
+    blurb: 'Dashboard, portal or SaaS',
     tiers: [
       { name: 'Focused Web MVP', usd: 500, bdt: 55000 },
       { name: 'SaaS + Billing', usd: 900, bdt: 100000 },
@@ -89,20 +97,20 @@ export const BUILD_TYPES: {
 ];
 
 export const ESTIMATE_ADDONS: { name: string; usd: number; bdt: number; note: string }[] = [
-  { name: 'AI Website & WhatsApp Concierge', usd: 150, bdt: 16000, note: 'Answers customer questions from your documents 24/7' },
-  { name: 'Instant Telegram & WhatsApp Lead Alerts', usd: 70, bdt: 7500, note: 'Sends new inquiries straight to your phone in seconds' },
-  { name: 'AI Product Copy & SEO Generator', usd: 100, bdt: 11000, note: 'Writes persuasive descriptions and meta tags automatically' },
-  { name: 'Easy Visual Blog & CMS Editor', usd: 130, bdt: 14000, note: 'Update text, photos, and articles without touching code' },
-  { name: 'Multi-Language Switcher (EN + BN/AR/ES)', usd: 100, bdt: 11000, note: 'Bilingual toggle with clean localized typography' },
-  { name: 'Live Calendar Booking Sync', usd: 100, bdt: 11000, note: 'Connects Google Calendar or Cal.com for appointment slots' },
-  { name: 'Payment Gateway Integration', usd: 80, bdt: 8500, note: 'Stripe, PayPal, bKash, or Nagad checkout rails' },
-  { name: 'Courier API Dispatch Integration', usd: 80, bdt: 8500, note: 'One-click shipment booking with Pathao, Steadfast, or DHL' },
+  { name: 'AI Website & WhatsApp Concierge', usd: 150, bdt: 16000, note: 'Answers from your content, 24/7' },
+  { name: 'Instant Telegram & WhatsApp Lead Alerts', usd: 70, bdt: 7500, note: 'New inquiries to your phone' },
+  { name: 'AI Product Copy & SEO Generator', usd: 100, bdt: 11000, note: 'Product copy + meta tags' },
+  { name: 'Easy Visual Blog & CMS Editor', usd: 130, bdt: 14000, note: 'Edit content without code' },
+  { name: 'Multi-Language Switcher (EN + BN/AR/ES)', usd: 100, bdt: 11000, note: 'Language toggle' },
+  { name: 'Live Calendar Booking Sync', usd: 100, bdt: 11000, note: 'Google Calendar / Cal.com' },
+  { name: 'Payment Gateway Integration', usd: 80, bdt: 8500, note: 'Stripe, PayPal, bKash, Nagad' },
+  { name: 'Courier API Dispatch Integration', usd: 80, bdt: 8500, note: 'Pathao, Steadfast, DHL' },
 ];
 
 export const CARE_PLANS: { name: string; usd: number; bdt: number; desc: string }[] = [
-  { name: 'Self-managed', usd: 0, bdt: 0, desc: 'Full code, documentation, and 30 days of free bug fixes. No ongoing plan required.' },
-  { name: 'Shield Care', usd: 20, bdt: 2000, desc: 'Hosting watch, daily backups, security patches, and automated SSL/domain renewals.' },
-  { name: 'Growth Partner', usd: 60, bdt: 6000, desc: 'Everything in Shield Care plus priority WhatsApp support, speed tuning, and 2 hours of edits every month.' },
+  { name: 'Self-managed', usd: 0, bdt: 0, desc: 'Code, docs, 30-day fixes.' },
+  { name: 'Shield Care', usd: 20, bdt: 2000, desc: 'Backups, patches, SSL + domain renewals.' },
+  { name: 'Growth Partner', usd: 60, bdt: 6000, desc: 'Shield + priority support, 2h edits/mo.' },
 ];
 
 /* -------------------------------------------------------------------------- */

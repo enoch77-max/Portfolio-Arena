@@ -8,13 +8,17 @@
 import { createMemoryRouter } from 'react-router-dom';
 import { ViteReactSSG } from 'vite-react-ssg';
 import { routes } from './routes';
+import { getLandingPage } from './content/landingPages';
 import './index.css';
 import './refined.css';
+import './compact.css';
+import './builder.css';
+import './landing.css';
 
 function initialEntry() {
   try {
-    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-    const route = path.endsWith('/services') ? '/services' : '/';
+    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const route = path === '/services' || getLandingPage(path) ? path : '/';
     return route + (window.location.hash || '');
   } catch {
     return '/';

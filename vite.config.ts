@@ -18,6 +18,7 @@ import {
   API_DOCS_HTML,
   API_DOCS_MARKDOWN,
 } from './src/content/apiCatalog';
+import { LANDING_PAGE_PATHS } from './src/content/landingPages';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -245,8 +246,29 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
   };
 }
 
+
+/**
+ * Search Console / Bing verification tags are injected from env so the source
+ * never ships a placeholder. Set VITE_GOOGLE_SITE_VERIFICATION and/or
+ * VITE_BING_SITE_VERIFICATION in the deploy environment.
+ */
+function verificationTagsPlugin(): Plugin {
+  return {
+    name: 'seo-verification-tags',
+    transformIndexHtml(html) {
+      const tags: string[] = [];
+      const g = (process.env.VITE_GOOGLE_SITE_VERIFICATION || '').trim();
+      const b = (process.env.VITE_BING_SITE_VERIFICATION || '').trim();
+      if (g) tags.push(`<meta name="google-site-verification" content="${g}" />`);
+      if (b) tags.push(`<meta name="msvalidate.01" content="${b}" />`);
+      return html.replace('<!--SEO_VERIFICATION-->', tags.join('\n    '));
+    },
+  };
+}
+
 const ssgOptions: ViteReactSSGOptions = {
   entry: 'src/main.tsx',
+  includedRoutes: (paths) => [...new Set([...paths, ...LANDING_PAGE_PATHS])],
   dirStyle: 'nested',
   script: 'defer',
   formatting: 'none',
@@ -254,8 +276,13 @@ const ssgOptions: ViteReactSSGOptions = {
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), tailwindcss(), apiDiscoveryAndNegotiationPlugin()],
+  plugins: [react(), tailwindcss(), apiDiscoveryAndNegotiationPlugin(), verificationTagsPlugin()],
   ssgOptions,
+  optimizeDeps: {
+    // Only the real app entries. Without this, the dev dependency scanner crawls every
+    // *.html in the repo (email templates, generated API docs) and aborts pre-bundling.
+    entries: ['index.html', 'preview.html'],
+  },
   build: {
     rollupOptions: {
       // Only split the browser bundle. The SSR build keeps React external.

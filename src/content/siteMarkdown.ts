@@ -1,7 +1,7 @@
+import { getLandingPage, LANDING_PAGES, landingPageToMarkdown } from './landingPages.ts';
 /**
  * Authoritative Markdown representations of Rymthos Dev for AI agents and crawlers.
- * Self-contained module (no relative imports) so both Vite and Node --experimental-strip-types
- * resolve it cleanly in every build environment.
+ * Shared by Vite, the SSG build and Node --experimental-strip-types scripts.
  */
 
 export const ESTIMATED_ORIGINAL_HTML_TOKENS = 267425;
@@ -217,8 +217,14 @@ Browse product packages, AI services, deliverables, timelines, and optional add-
 - **Website**: \`https://rymthos.dev/#contact\`
 `;
 
+const LANDING_RESOURCES = LANDING_PAGES.map(
+  (page) => `- [${page.metaTitle}](https://rymthos.dev${page.path}) — ${page.description} [Markdown](https://rymthos.dev${page.path}.md)`
+).join('\n');
+
+const LANDING_FULL_MARKDOWN = LANDING_PAGES.map((page) => `\n\n---\n\n${landingPageToMarkdown(page)}`).join('');
+
 export const LLMS_TXT = `# Rymthos Dev
-> Focused websites, practical AI assistants and workflow automations, e-commerce stores, and mobile/web app MVPs.
+> Web development, Flutter mobile app and AI automation studio. Custom websites from $180, e-commerce from $450, mobile/web app MVPs from $350, AI chatbots and workflow automation from $200. Based in Bangladesh, serving clients worldwide; English, Bengali and Arabic.
 
 Direct studio communication, transparent fixed-scope pricing, 50/50 milestone protection, and full source-code ownership.
 
@@ -227,6 +233,9 @@ Direct studio communication, transparent fixed-scope pricing, 50/50 milestone pr
 - [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
 - [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
+- [Content Index](https://rymthos.dev/.well-known/content-index.json): Machine-readable index of service, guide and case-study pages.
+- [RSS Feed](https://rymthos.dev/feed.xml): New service guides and case studies.
+- [Press & Citation Kit](https://rymthos.dev/press-kit.md): Verified studio facts and public project references.
 
 ## Core Capabilities
 
@@ -236,6 +245,10 @@ Direct studio communication, transparent fixed-scope pricing, 50/50 milestone pr
 - **AI Voice & Booking Receptionists**: 24/7 inbound voice assistants with live calendar booking ($350+ USD).
 - **E-Commerce & POS**: Storefronts with Stripe/PayPal and bKash/Nagad checkout ($450+ USD).
 - **Mobile & Web App MVPs**: Flutter mobile apps and React/Supabase web apps ($350–$800+ USD).
+
+## Service Pages, Cost Guides & Case Studies
+
+${LANDING_RESOURCES}
 
 ## Contact Information
 
@@ -259,6 +272,7 @@ ${HOME_MARKDOWN}
 ---
 
 ${SERVICES_MARKDOWN}
+${LANDING_FULL_MARKDOWN}
 `;
 
 export function getMarkdownRepresentation(path: string): {
@@ -266,6 +280,12 @@ export function getMarkdownRepresentation(path: string): {
   tokens: number;
 } {
   const cleanPath = path.toLowerCase().split('?')[0].replace(/\/$/, '') || '/';
+
+  const landing = getLandingPage(cleanPath.endsWith('.md') ? cleanPath.slice(0, -3) : cleanPath);
+  if (landing) {
+    const md = landingPageToMarkdown(landing);
+    return { markdown: md, tokens: estimateTokens(md) };
+  }
 
   if (cleanPath === '/services' || cleanPath === '/services.md') {
     const md = SERVICES_MARKDOWN.trim();

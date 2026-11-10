@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Currency } from '../../types';
+import { useBodyScrollLock, useFocusTrap } from '../../hooks';
+import { Tile, type DoodleName, type Tone } from '../ui/Doodle';
 
-const links = [
-  { label: 'Work', href: '#work' },
-  { label: 'Offers', href: '#offers' },
-  { label: 'AI studio', href: '#ai-studio' },
-  { label: 'Process', href: '#approach' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Calculator', href: '#calculator' },
-  { label: 'About', href: '#about' },
+const links: { label: string; href: string; icon: DoodleName; tone: Tone }[] = [
+  { label: 'Work', href: '#work', icon: 'layers', tone: 'blue' },
+  { label: 'Offers', href: '#offers', icon: 'tag', tone: 'yellow' },
+  { label: 'AI studio', href: '#ai-studio', icon: 'ai', tone: 'lilac' },
+  { label: 'Process', href: '#approach', icon: 'rocket', tone: 'coral' },
+  { label: 'Pricing', href: '#pricing', icon: 'coin', tone: 'mint' },
+  { label: 'Stack', href: '#stack', icon: 'layers', tone: 'green' },
+  { label: 'About', href: '#about', icon: 'user', tone: 'green' },
 ];
 
 const Arrow = () => (
@@ -35,6 +37,9 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useBodyScrollLock(open);
+  useFocusTrap(open, sheetRef);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -44,7 +49,10 @@ export default function Navbar({
   }, []);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+    // Only observe sections that have a nav link; otherwise FAQ/contact would
+    // "win" the intersection race and clear the highlight for no visible reason.
+    const ids = new Set(links.map((l) => l.href.slice(1)));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]')).filter((s) => ids.has(s.id));
     if (!sections.length) return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -60,13 +68,10 @@ export default function Navbar({
   }, [isServicesPage]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
   const go = (href: string) => {
@@ -125,16 +130,13 @@ export default function Navbar({
                 ))}
               </div>
             )}
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                go('#contact');
-              }}
+            <button
+              type="button"
+              onClick={() => onOpenCalc?.()}
               className="header-cta"
             >
               Start a project <Arrow />
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -149,7 +151,7 @@ export default function Navbar({
       </header>
 
       {open && (
-        <div role="dialog" aria-modal="true" aria-label="Site navigation" className="mobile-sheet">
+        <div ref={sheetRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Site navigation" className="mobile-sheet outline-none">
           <div className="shell mobile-sheet__top">
             <span className="brand"><span className="brand__mark" aria-hidden>R</span>RYMTHOS</span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="menu-button">
@@ -157,21 +159,23 @@ export default function Navbar({
             </button>
           </div>
           <nav className="shell mobile-sheet__nav" aria-label="Mobile">
-            {links.map((l, i) => (
+            {links.map((l) => (
               <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); go(l.href); }}>
-                <span className="mobile-sheet__number">0{i + 1}</span>{l.label}<Arrow />
+                <Tile name={l.icon} tone={l.tone} size={38} />
+                <span>{l.label}</span>
               </a>
             ))}
             <a href="/services" onClick={(e) => { e.preventDefault(); setOpen(false); onNavigateServices?.(); }}>
-              <span className="mobile-sheet__number">08</span>All services<Arrow />
+              <Tile name="menu" tone="blue" size={38} />
+              <span>All services</span>
             </a>
           </nav>
           <div className="shell mobile-sheet__footer">
-            {onOpenCalc && <button type="button" className="text-link" onClick={() => { setOpen(false); onOpenCalc(); }}>Open project calculator <Arrow /></button>}
-            <a href="#contact" onClick={(e) => { e.preventDefault(); go('#contact'); }} className="btn-primary w-full justify-between">
+            {onOpenCalc && <button type="button" className="text-link" onClick={() => { setOpen(false); onOpenCalc(); }}>Project builder <Arrow /></button>}
+            <button type="button" onClick={() => { setOpen(false); onOpenCalc?.(); }} className="btn-primary w-full justify-between">
               Start a project <span className="btn-primary__arrow"><Arrow /></span>
-            </a>
-            <p>Reply within one business day · No obligation</p>
+            </button>
+            <p>Reply in 1 business day</p>
           </div>
         </div>
       )}

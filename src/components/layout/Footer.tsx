@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { EMAIL, WA_NUMBER } from '../../lib/lead';
 import type { LegalDoc } from '../../types';
 
@@ -9,16 +10,25 @@ export default function Footer({
   onOpenLegal,
   onNavigateServices,
   onNavigateHome,
+  onNavigateBuilder,
 }: {
   onOpenLegal: (d: LegalDoc) => void;
   onNavigateServices?: () => void;
   onNavigateHome?: (anchor?: string) => void;
+  onNavigateBuilder?: () => void;
 }) {
   const go = (href: string) => (e: React.MouseEvent) => {
     if (href === '/services') {
       if (onNavigateServices) {
         e.preventDefault();
         onNavigateServices();
+      }
+      return;
+    }
+    if (href === '/builder') {
+      if (onNavigateBuilder) {
+        e.preventDefault();
+        onNavigateBuilder();
       }
       return;
     }
@@ -96,12 +106,14 @@ export default function Footer({
           <a href="#pricing" onClick={go('#pricing')} className="t-label text-mut-2 transition-colors hover:text-ink">
             Pricing
           </a>
-          <a href="#calculator" onClick={go('#calculator')} className="t-label text-mut-2 transition-colors hover:text-ink">
-            Calculator
+          <a href="/builder" onClick={go('/builder')} className="t-label text-mut-2 transition-colors hover:text-ink">
+            Project builder
           </a>
           <a href="#faq" onClick={go('#faq')} className="t-label text-mut-2 transition-colors hover:text-ink">
             FAQ
           </a>
+          <Link to="/guides/website-cost" className="t-label text-mut-2 transition-colors hover:text-ink">Website costs</Link>
+          <Link to="/guides/flutter-app-cost" className="t-label text-mut-2 transition-colors hover:text-ink">App costs</Link>
           <button onClick={() => onOpenLegal('terms')} className="t-label text-mut-2 transition-colors hover:text-ink">
             Terms
           </button>

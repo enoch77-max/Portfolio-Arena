@@ -5,6 +5,9 @@ console.log('Testing Vite server with Markdown Content Negotiation & Link Header
 
 const server = await createServer({
   server: { port: 5183 },
+  // Only the middleware is under test; skip esbuild dependency pre-bundling so the
+  // short-lived server doesn't tear down mid-scan and log a spurious error.
+  optimizeDeps: { noDiscovery: true, include: [] },
 });
 await server.listen();
 

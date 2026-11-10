@@ -1,84 +1,68 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { MessageSquareText, Workflow, PhoneCall, Languages, Check, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { Doodle, Tile, type DoodleName, type Tone } from '../ui/Doodle';
 import SectionHead from '../ui/SectionHead';
 import SectionTitle from '../ui/SectionTitle';
 import type { Currency } from '../../types';
-import type { FormBriefPayload } from '../../utils/calculatorBrief';
+import { AI_STUDIO_TO_TIER } from '../../data/builder';
 
-const services = [
+type Svc = {
+  id: string; short: string; name: string; icon: DoodleName; tone: Tone; usd: number; bdt: number; days: string;
+  summary: string; tools: string[]; includes: [string, DoodleName][];
+  examples: { tab: string; input: string; output: string; result: string }[];
+};
+
+const services: Svc[] = [
   {
-    id: 'chat',
-    short: 'AI chat',
-    name: 'Website & WhatsApp concierge',
-    icon: MessageSquareText,
-    usd: 200,
-    bdt: 23000,
-    days: '4–7 days',
-    summary: 'Answers routine questions from approved content and routes serious enquiries to your business.',
+    id: 'chat', short: 'Chat', name: 'Website & WhatsApp concierge', icon: 'chat', tone: 'blue', usd: 200, bdt: 23000, days: '4–7 days',
+    summary: 'Answers routine questions. Hands real leads to you.',
     tools: ['OpenAI / Claude', 'Your FAQs', 'Web / WhatsApp'],
-    includes: ['Brand-matched chat experience', 'Knowledge setup and test cases', 'Lead capture and handoff to your team'],
+    includes: [['Branded chat', 'chat'], ['Tested answers', 'check'], ['Lead handoff', 'bolt']],
     examples: [
-      { tab: 'Price question', input: 'How much is a business website, and when do I pay?', output: 'A Business Hub starts at $350. The first 50% starts the build; the rest is due after you review the live preview. Would you like a scope estimate?', result: 'Answer grounded in the supplied price sheet' },
-      { tab: 'Human handoff', input: 'This is urgent. Can someone from your team help?', output: 'Of course. I have sent your details and launch date to the project inbox. Choose WhatsApp or email and someone will pick it up personally.', result: 'Request routed to a real person, with full context' },
+      { tab: 'Price', input: 'Price of a business site?', output: 'Business Hub starts at $350. 50% to start, 50% after preview.', result: 'Answers from your price sheet' },
+      { tab: 'Handoff', input: 'Urgent. Can a human help?', output: 'Done. Your team has the details. WhatsApp or email?', result: 'Routed to a real person' },
     ],
   },
   {
-    id: 'workflow',
-    short: 'Workflow',
-    name: 'Lead & document automation',
-    icon: Workflow,
-    usd: 250,
-    bdt: 28000,
-    days: '5–10 days',
-    summary: 'Moves repetitive admin between your forms, inbox, spreadsheets and chat tools.',
+    id: 'workflow', short: 'Flow', name: 'Lead & document automation', icon: 'bolt', tone: 'yellow', usd: 250, bdt: 28000, days: '5–10 days',
+    summary: 'Moves repetitive admin between your tools.',
     tools: ['n8n / Make', 'AI extraction', 'Sheets / Notion'],
-    includes: ['Two to four connected tools', 'AI summaries and reply drafts', 'Approval step before key actions'],
+    includes: [['2–4 tools linked', 'layers'], ['Draft replies', 'mail'], ['Approval step', 'shield']],
     examples: [
-      { tab: 'New lead', input: 'Sarah needs a clinic website with appointment booking. Budget: $350–$600.', output: 'Category: Clinic + booking\nFit: Strong\nSuggested scope: Booking Website\nNext: Review the drafted reply and send.', result: 'Logged to Sheets with an approval-ready reply' },
-      { tab: 'Invoice', input: 'INV-2048.pdf — supplier, four items, VAT and due date.', output: 'Vendor: Apex Packaging\nTotal: $1,420\nMath check: Passed\nStatus: Added to the finance tracker.', result: 'Structured data extracted for review' },
+      { tab: 'Lead', input: 'Sarah wants a clinic site with booking. $350–600.', output: 'Type: Clinic + booking\nFit: Strong\nNext: send drafted reply', result: 'Logged + reply drafted' },
+      { tab: 'Invoice', input: 'INV-2048.pdf', output: 'Vendor: Apex Packaging\nTotal: $1,420\nMath: ✓ passed', result: 'Fields extracted for review' },
     ],
   },
   {
-    id: 'voice',
-    short: 'Voice booking',
-    name: 'AI receptionist & scheduler',
-    icon: PhoneCall,
-    usd: 350,
-    bdt: 40000,
-    days: '7–10 days',
-    summary: 'Handles routine calls and calendar booking, with escalation when a person is needed.',
+    id: 'voice', short: 'Voice', name: 'AI receptionist & scheduler', icon: 'mic', tone: 'coral', usd: 350, bdt: 40000, days: '7–10 days',
+    summary: 'Takes calls and books slots. Escalates to a person.',
     tools: ['Vapi', 'ElevenLabs', 'Cal.com / Calendar'],
-    includes: ['Call script and voice setup', 'Calendar availability and booking', 'Call summary sent to your phone'],
+    includes: [['Call script + voice', 'mic'], ['Live booking', 'calendar'], ['Summary to phone', 'phone']],
     examples: [
-      { tab: 'Clinic call', input: 'Do you have a dental cleaning slot on Thursday afternoon?', output: 'Thursday at 3:30 PM is available. I can reserve it now and send your confirmation by SMS. Shall I book it?', result: 'Slot held only after caller confirmation' },
-      { tab: 'Restaurant', input: 'A quiet table for six tomorrow at 8 PM. Is parking available?', output: 'Parking is available behind the restaurant. I can request a quieter table for six at 8 PM and notify the floor manager.', result: 'Reservation request and note sent to staff' },
+      { tab: 'Clinic', input: 'Cleaning slot Thursday afternoon?', output: 'Thu 3:30 PM is free. Book it?', result: 'Held only after confirmation' },
+      { tab: 'Restaurant', input: 'Table for six, 8 PM. Parking?', output: 'Parking is behind. Table for six requested.', result: 'Staff notified' },
     ],
   },
   {
-    id: 'content',
-    short: 'Content',
-    name: 'Catalog, SEO & localization',
-    icon: Languages,
-    usd: 200,
-    bdt: 23000,
-    days: '4–7 days',
-    summary: 'Turns product notes or existing copy into editable catalog content and translations.',
+    id: 'content', short: 'Content', name: 'Catalog, SEO & localization', icon: 'globe', tone: 'mint', usd: 200, bdt: 23000, days: '4–7 days',
+    summary: 'Turns notes into product copy and translations.',
     tools: ['AI vision', 'SEO fields', 'BN / AR / EN'],
-    includes: ['Reusable brand and tone guidelines', 'Product copy and SEO field generation', 'Review-before-publish workflow'],
+    includes: [['Brand tone guide', 'pencil'], ['Copy + SEO fields', 'tag'], ['Review before publish', 'eye']],
     examples: [
-      { tab: 'Product copy', input: 'Leather weekender, brass zips, fits a 16-inch laptop. Price: ৳6,500.', output: 'Heritage Leather Weekender\nFull-grain leather · 16-inch laptop sleeve · Brass hardware\nSEO title and product fields prepared for review.', result: 'Editable listing draft — never auto-published' },
-      { tab: 'Bengali', input: 'Order before 4 PM for same-day dispatch in Dhaka.', output: 'বিকেল ৪টার মধ্যে অর্ডার করলে ঢাকা শহরের ভেতরে সেম-ডে কুরিয়ার ডেলিভারি।', result: 'Localized for review using your terminology' },
+      { tab: 'Copy', input: 'Leather weekender, brass zips. ৳6,500', output: 'Heritage Leather Weekender\nFull-grain · 16″ laptop sleeve', result: 'Editable draft, never auto-published' },
+      { tab: 'Bengali', input: 'Order by 4 PM for same-day Dhaka dispatch.', output: 'বিকেল ৪টার মধ্যে অর্ডার করলে ঢাকায় সেম-ডে ডেলিভারি।', result: 'Localized for review' },
     ],
   },
-] as const;
+];
 
 export default function AiStudio({
   currency,
-  onContact,
+  onStart,
   onNavigateServices,
 }: {
   currency: Currency;
-  onContact: (payload: FormBriefPayload) => void;
+  onStart: (tier: string) => void;
   onNavigateServices?: () => void;
 }) {
   const [active, setActive] = useState(0);
@@ -90,43 +74,40 @@ export default function AiStudio({
   return (
     <section id="ai-studio" className="sec ai-section">
       <div className="shell">
-        <SectionHead index="03" label="Practical AI studio" aside="Useful automation. Clear boundaries." />
+        <SectionHead index="03" label="Practical AI studio" aside="Useful automation. Clear limits." />
         <SectionTitle
           className="section-intro"
           lead="Less repetitive work."
-          accent="More time for business."
-          lede="Focused AI integrations for enquiries, admin, booking and content. Your business keeps control of accounts and approvals."
+          accent="Same control."
+          lede="AI chatbots, workflow automation and voice agents for enquiries, admin, bookings and content. Accounts and approvals stay with you."
         />
 
         <div className="ai-tabs" role="tablist" aria-label="AI service types" data-reveal>
-          {services.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={active === i}
-                key={item.id}
-                onClick={() => { setActive(i); setExample(0); }}
-              >
-                <Icon size={17} strokeWidth={1.8} aria-hidden />
-                <span>{item.short}</span>
-                <small>{currency === 'USD' ? `$${item.usd}` : `৳${item.bdt.toLocaleString('en-US')}`}</small>
-              </button>
-            );
-          })}
+          {services.map((item, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={active === i}
+              key={item.id}
+              onClick={() => { setActive(i); setExample(0); }}
+            >
+              <Doodle name={item.icon} tone={item.tone} size={24} />
+              <span>{item.short}</span>
+              <small>{currency === 'USD' ? `$${item.usd}` : `৳${item.bdt.toLocaleString('en-US')}`}</small>
+            </button>
+          ))}
         </div>
 
         <div className="ai-workbench" data-reveal>
           <div className="ai-workbench__top">
-            <div><span className="status-dot" />EXAMPLE WORKFLOW</div>
+            <div><span className="status-dot" />EXAMPLE</div>
             <span>{service.days} · from {price}</span>
           </div>
 
           <div className="ai-workbench__grid">
             <div className="ai-demo">
               <div className="ai-demo__heading">
-                <div><span>0{active + 1}</span><h3>{service.name}</h3></div>
+                <div><Tile name={service.icon} tone={service.tone} size={36} /><h3>{service.name}</h3></div>
                 <div className="example-switch" aria-label="Example scenarios">
                   {service.examples.map((item, i) => <button type="button" className={example === i ? 'is-active' : ''} onClick={() => setExample(i)} key={item.tab}>{item.tab}</button>)}
                 </div>
@@ -137,19 +118,19 @@ export default function AiStudio({
               </div>
               <div className="chat-row chat-row--output"><span>OUTPUT</span><p>{demo.output}</p></div>
               <p className="demo-result"><Check size={13} aria-hidden />{demo.result}</p>
-              <p className="preview-note">Illustrative workflow, not a live AI call.</p>
+              <p className="preview-note">Illustrative example — not a live AI call.</p>
             </div>
 
             <aside className="ai-scope">
               <p>{service.summary}</p>
               <ul>
-                {service.includes.map((item) => <li key={item}><Check size={14} aria-hidden />{item}</li>)}
+                {service.includes.map(([item, icon]) => <li key={item}><Doodle name={icon} tone={service.tone} size={18} />{item}</li>)}
               </ul>
               <div className="tool-chips">{service.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
               <div className="ai-scope__footer">
-                <div><small>Starting from</small><strong>{price}</strong></div>
-                <button type="button" className="btn-small btn-small--red" onClick={() => onContact({ type: 'AI System', budget: service.usd < 200 ? 'Under $200' : '$200–$500', message: `Hello Rymthos team — I'm interested in the ${service.name} starting scope (from ${price}). The repetitive task I want to improve is: ` })}>
-                  Discuss this workflow <ArrowUpRight size={14} aria-hidden />
+                <div><small>From</small><strong>{price}</strong></div>
+                <button type="button" className="btn-small btn-small--red" onClick={() => onStart(AI_STUDIO_TO_TIER[service.id] ?? 'concierge')}>
+                  Price this workflow <ArrowUpRight size={14} aria-hidden />
                 </button>
               </div>
             </aside>
@@ -157,10 +138,10 @@ export default function AiStudio({
         </div>
 
         <div className="ai-assurances" data-reveal>
-          <span><strong>Your accounts</strong>Provider logins stay with you</span>
-          <span><strong>Human approval</strong>Important actions stay reviewable</span>
-          <span><strong>No AI markup</strong>Usage billed by the provider</span>
-          {onNavigateServices && <button type="button" className="text-link" onClick={onNavigateServices}>All services & add-ons <ArrowUpRight size={13} /></button>}
+          <span><Tile name="key" tone="blue" size={22} />Accounts stay yours</span>
+          <span><Tile name="eye" tone="mint" size={22} />You approve actions</span>
+          <span><Tile name="coin" tone="yellow" size={22} />No AI markup</span>
+          <><Link to="/services/ai-automation" className="text-link">AI service guide <ArrowUpRight size={13} /></Link>{onNavigateServices && <button type="button" className="text-link" onClick={onNavigateServices}>All services <ArrowUpRight size={13} /></button>}</>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
+import { useBodyScrollLock, useFocusTrap } from '../../hooks';
 import type { LegalDoc } from '../../types';
 
 interface Section {
@@ -169,6 +170,10 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
   const title = doc === 'terms' ? 'Terms & Conditions' : 'Privacy Policy';
   const Icon = doc === 'terms' ? FileText : ShieldCheck;
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(true, dialogRef);
+  useBodyScrollLock(true);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
@@ -178,7 +183,7 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
   }, [onClose]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[200] overflow-y-auto bg-paper text-ink">
+    <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[200] overflow-y-auto bg-paper text-ink outline-none" data-lenis-prevent>
       <div className="sticky top-0 z-10 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 lg:px-8">
           <button

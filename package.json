@@ -10,9 +10,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types scripts/verify-markdown-negotiation.js && node --experimental-strip-types scripts/verify-api-catalog.js",
+    "test": "node --experimental-strip-types scripts/verify-markdown-negotiation.js && node --experimental-strip-types scripts/verify-api-catalog.js && node scripts/test-vite-middleware.js",
     "test:markdown": "node --experimental-strip-types scripts/verify-markdown-negotiation.js",
-    "test:api-catalog": "node --experimental-strip-types scripts/verify-api-catalog.js"
+    "test:api-catalog": "node --experimental-strip-types scripts/verify-api-catalog.js",
+    "test:middleware": "node scripts/test-vite-middleware.js",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

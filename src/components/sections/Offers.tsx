@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
   animate,
@@ -10,22 +12,23 @@ import {
 } from 'framer-motion';
 import SectionHead from '../ui/SectionHead';
 import OfferMock from '../offers/OfferMock';
+import { Doodle, type Tone } from '../ui/Doodle';
 import { OFFERS, type Offer } from '../../data/offers';
 import type { Currency } from '../../types';
-import type { FormBriefPayload } from '../../utils/calculatorBrief';
+
 
 /**
  * WEBSITE OFFERS — the "orbital deck".
  *
  * Every card is positioned from one continuous motion value (`progress`, a
- * float index). Cards ride a drooping 3D arc: they fan out, tilt in Z, swing
- * in Y and sink in depth the further they are from centre, and the whole deck
- * shears with drag velocity like a flicked hand of cards. The deck loops
+ * float index). Cards fan out, sink in depth as they move from the center, and
+ * respond to drag velocity like a flicked hand of cards. The deck loops
  * infinitely (offsets wrap modulo N), snaps with spring physics, and none of
  * this re-renders React while moving — transforms come straight from
  * motion values.
  */
 const N = OFFERS.length;
+const FEAT_TONES: Tone[] = ['blue', 'yellow', 'mint', 'coral'];
 const SPRING = { type: 'spring' as const, stiffness: 170, damping: 26, mass: 0.85, restDelta: 0.0005 };
 
 /** Shortest signed distance from the deck position to card i, wrapped. */
@@ -39,22 +42,17 @@ function wrapOffset(i: number, p: number) {
 const fmt = (offer: Offer, c: Currency) =>
   c === 'USD' ? `$${offer.usd}` : `৳${offer.bdt.toLocaleString('en-US')}`;
 
-function budgetFor(usd: number) {
-  if (usd < 200) return 'Under $200';
-  if (usd <= 500) return '$200–$500';
-  return '$500–$1,000';
-}
 
 export default function Offers({
   currency,
-  onContact,
+  onStart,
 }: {
   currency: Currency;
-  onContact: (payload: FormBriefPayload) => void;
+  onStart: (offer: Offer) => void;
 }) {
   const progress = useMotionValue(0);
   const velocity = useVelocity(progress);
-  // Drag/fling velocity -> smoothed lean (rotation only: no skew, no text re-rasterising).
+  // Drag/fling velocity -> a smoothed vertical sway.
   const shear = useSpring(useTransform(velocity, [-10, 0, 10], [3.5, 0, -3.5], { clamp: true }), {
     stiffness: 260,
     damping: 30,
@@ -65,6 +63,7 @@ export default function Offers({
   const [inView, setInView] = useState(false);
   const [hovering, setHovering] = useState(false);
   const spacing = useRef(300);
+  const cardWidth = useRef(360);
   const stageRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const drag = useRef<{ x: number; p: number; t: number; lastX: number; v: number; moved: boolean } | null>(null);
@@ -110,6 +109,8 @@ export default function Offers({
     if (!el) return;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
+      const card = el.querySelector<HTMLElement>('.offer-card');
+      if (card) cardWidth.current = parseFloat(getComputedStyle(card).width) || cardWidth.current;
       spacing.current = Math.max(170, Math.min(340, w * (w < 640 ? 0.62 : 0.27)));
       progress.set(progress.get() + 1e-6);
     });
@@ -121,7 +122,12 @@ export default function Offers({
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => {
+      setInView(e.isIntersecting);
+      // Drive the deck's looping CSS micro-animations from the same observer so
+      // they cost nothing while the section is off screen.
+      el.classList.toggle('is-onscreen', e.isIntersecting);
+    }, { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -234,7 +240,10 @@ export default function Offers({
       }, 120);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      window.clearTimeout(wheelTimer.current);
+    };
   }, [goTo, progress]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -247,12 +256,7 @@ export default function Offers({
     }
   };
 
-  const start = (o: Offer) =>
-    onContact({
-      type: o.formType,
-      budget: budgetFor(o.usd),
-      message: `Hello Rymthos team — I'm interested in the "${o.name}" starting scope (from ${fmt(o, currency)}, ${o.days}). My project goal is: `,
-    });
+  const start = (o: Offer) => onStart(o);
 
   const startRef = useRef(start);
   startRef.current = start;
@@ -278,16 +282,15 @@ export default function Offers({
       </motion.div>
 
       <div className="shell relative pt-20 lg:pt-28">
-        <SectionHead index="02" label="Website offers" aside="A few clear ways to begin." />
+        <SectionHead index="02" label="Website offers" aside="Start anywhere." />
 
         <div className="section-intro grid items-end gap-8 md:grid-cols-12 md:gap-12">
           <h2 className="t-h2 md:col-span-7" data-reveal="lines">
-            <span className="block">Websites by business type.</span>
-            <span className="block text-red">Built around your goals.</span>
+            <span className="block">Pick your type.</span>
+            <span className="block text-red">We tailor the rest.</span>
           </h2>
           <p className="t-body max-w-[38ch] text-[0.9375rem] md:col-span-5" data-reveal>
-            Swipe through eight starting points. Each direction is adapted to your content,
-            brand and scope — never dropped in as a generic template.
+            <b className="tx-1">8 website packages</b> — landing pages, stores and booking sites. <Link to="/guides/website-cost" className="text-link">See the cost guide <ArrowUpRight size={12} /></Link>
           </p>
         </div>
       </div>
@@ -314,6 +317,7 @@ export default function Offers({
             progress={progress}
             shear={shear}
             spacing={spacing}
+            cardWidth={cardWidth}
             isActive={i === active}
             currency={currency}
             onSelect={goToIndex}
@@ -365,7 +369,7 @@ export default function Offers({
         </div>
         <p className="t-label mt-5 text-center text-mut-2">
           <span className="hidden md:inline">Drag · Shift + scroll · Arrow keys</span>
-          <span className="md:hidden">Swipe to explore · Starting prices shown</span>
+          <span className="md:hidden">Swipe to explore</span>
         </p>
       </div>
     </section>
@@ -380,6 +384,7 @@ const DeckCard = memo(function DeckCard({
   progress,
   shear,
   spacing,
+  cardWidth,
   isActive,
   currency,
   onSelect,
@@ -390,22 +395,29 @@ const DeckCard = memo(function DeckCard({
   progress: MotionValue<number>;
   shear: MotionValue<number>;
   spacing: React.MutableRefObject<number>;
+  cardWidth: React.MutableRefObject<number>;
   isActive: boolean;
   currency: Currency;
   onSelect: (i: number) => void;
   onStart: (o: Offer) => void;
 }) {
-  // 2D-only, compositor-friendly transform. Depth is faked with scale + y +
-  // z-order, so cards never intersect in 3D space (the cause of the tearing).
+  // Keep the card face unrotated; motion comes from position, depth scale, and
+  // the temporary separation at the stack-order handoff.
   const transform = useTransform([progress, shear], ([p, s]: number[]) => {
     const o = wrapOffset(i, p);
     const a = Math.abs(o);
     const S = spacing.current;
-    const x = Math.sign(o) * (a <= 1 ? a * S : S + (a - 1) * S * 0.55);
-    const y = Math.pow(a, 1.35) * 22;
-    const rz = o * 4.5 + s;
-    const sc = 1 - Math.min(a, 3) * 0.075;
-    return `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    const baseX = a <= 1 ? a * S : S + (a - 1) * S * 0.55;
+    // z-index must switch between the incoming and outgoing cards at the
+    // halfway point. Smoothly fan them apart across the handoff so the
+    // stack-order swap happens in a clear gap instead of over a card surface.
+    const crossoverGap = Math.max(0, (cardWidth.current * 0.9775 + 24 - S) / 2);
+    const crossover = a <= 1 ? 16 * a * a * (1 - a) * (1 - a) : 0;
+    const x = Math.sign(o) * (baseX + crossoverGap * crossover);
+    // Drag/fling velocity adds a small vertical sway.
+    const y = Math.pow(a, 1.35) * 22 + s * 1.5;
+    const sc = 1 - Math.min(a, 3) * 0.045;
+    return `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
   });
   const opacity = useTransform(progress, (p) => {
     const a = Math.abs(wrapOffset(i, p));
@@ -427,6 +439,10 @@ const DeckCard = memo(function DeckCard({
           '--c-bg': offer.bg,
           '--c-fg': offer.fg,
           '--c-accent': offer.accent,
+          // Dimming for non-active cards, consumed by .offer-card__inner::after.
+          // Binding it as a custom property (instead of an overlay element with
+          // its own composited layer) keeps the card's paint tree simple.
+          '--veil': veil,
         } as unknown as React.CSSProperties
       }
       aria-hidden={!isActive}
@@ -435,45 +451,43 @@ const DeckCard = memo(function DeckCard({
       <div className="offer-card__inner">
 
         <header className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[10.5px] font-bold tracking-[0.18em] uppercase opacity-80">
+          <span className="font-mono text-[11.5px] font-bold tracking-[0.16em] uppercase opacity-90">
             {offer.n} / Website
           </span>
           {offer.badge ? (
             <span className="offer-badge">{offer.badge}</span>
           ) : (
-            <span className="font-mono text-[10px] tracking-[0.14em] uppercase opacity-60">{offer.days}</span>
+            <span className="font-mono text-[11px] tracking-[0.12em] uppercase opacity-75">{offer.days}</span>
           )}
         </header>
 
-        <div className="mt-4">
+        <div className="offer-card__preview mt-4">
           <OfferMock offer={offer} />
         </div>
 
-        <h3 className="mt-5 font-display text-[clamp(1.45rem,2.2vw,1.85rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
+        <h3 className="offer-card__title mt-5 font-display text-[clamp(1.5rem,2.2vw,1.9rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
           {offer.name}
         </h3>
-        <p className="mt-2 text-[0.92rem] leading-snug font-medium opacity-80">{offer.tagline}</p>
+        <p className="offer-card__tagline mt-2 text-[0.95rem] leading-snug font-medium opacity-85">{offer.tagline}</p>
 
-        <ul className="mt-4 grid gap-1.5 text-[0.8125rem]">
-          {offer.features.map((f, k) => (
+        <ul className="offer-card__features mt-4 grid gap-1.5 text-[0.84rem]">
+          {offer.features.map(([f, icon], k) => (
             <li key={f} className="offer-feat flex items-center gap-2" style={{ '--k': k } as React.CSSProperties}>
-              <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[var(--c-fg)] text-[var(--c-bg)]">
-                <svg width="8" height="8" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
-                  <path d="M3 8.5l3.2 3L13 4.5" />
-                </svg>
+              <span className="offer-feat__ico">
+                <Doodle name={icon} tone={FEAT_TONES[k % FEAT_TONES.length]} size={15} />
               </span>
-              {f}
+              <span className="offer-feat__text">{f}</span>
             </li>
           ))}
         </ul>
 
-        <footer className="mt-auto flex items-end justify-between gap-3 border-t-2 border-current/15 pt-4">
-          <div>
-            <p className="font-mono text-[9.5px] tracking-[0.16em] uppercase opacity-60">From</p>
-            <p className="font-display text-[1.9rem] leading-none font-extrabold tracking-[-0.04em] tabular">
+        <footer className="offer-card__footer mt-auto border-t-2 border-current/15 pt-4">
+          <div className="offer-card__meta">
+            <p className="offer-card__from font-mono text-[10px] tracking-[0.14em] uppercase opacity-70">From</p>
+            <p className="offer-card__price font-display text-[1.95rem] leading-none font-extrabold tracking-[-0.04em] tabular">
               {fmt(offer, currency)}
             </p>
-            <p className="mt-1 font-mono text-[9.5px] tracking-[0.12em] uppercase opacity-60">{offer.bestFor}</p>
+            <p className="offer-card__best-for mt-1 font-mono text-[10px] tracking-[0.1em] uppercase opacity-70">{offer.bestFor}</p>
           </div>
           <button
             type="button"
@@ -492,7 +506,6 @@ const DeckCard = memo(function DeckCard({
           </button>
         </footer>
       </div>
-      <motion.span className="offer-card__veil" style={{ opacity: veil }} aria-hidden />
     </motion.article>
   );
 });

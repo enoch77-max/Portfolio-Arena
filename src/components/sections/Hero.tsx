@@ -1,4 +1,5 @@
 import type { Currency } from '../../types';
+import { Tile, type DoodleName, type Tone } from '../ui/Doodle';
 
 const Arrow = ({ down = false }: { down?: boolean }) => (
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -18,7 +19,6 @@ export default function Hero({
 }: {
   currency?: Currency;
   onNavigate?: (anchor: string) => void;
-  onOpenCalc?: () => void;
 }) {
   const go = (anchor: string) => {
     if (onNavigate) onNavigate(anchor);
@@ -45,15 +45,20 @@ export default function Hero({
 
         <div className="hero__copy">
           <span className="pill pill-red rise" style={{ '--d': '.05s' } as React.CSSProperties}>
-            Accepting focused projects
+            Open for projects
           </span>
-          <h1 className="t-display hero__title" aria-label="Rymthos. Built to work.">
-            <SplitLine text="Rymthos." delay={0.08} />
-            <SplitLine text="Built to work." delay={0.34} className="text-red" />
+          {/* The visible headline is the brand line; the H1 carries the search
+              intent (what we do, for whom) and stays readable to crawlers and
+              assistive tech. Visually identical to before. */}
+          <h1 className="hero__h1">
+            <span className="sr-only">Web development, mobile apps and AI automation studio — Rymthos Dev</span>
+            <span className="t-display hero__title" aria-hidden="true">
+              <SplitLine text="Rymthos." delay={0.08} />
+              <SplitLine text="Built to work." delay={0.34} className="text-red" />
+            </span>
           </h1>
           <p className="hero__lede rise" style={{ '--d': '.24s' } as React.CSSProperties}>
-            Websites, AI assistants and apps — designed around your business,
-            with clear pricing and full ownership.
+            Custom website design, Flutter mobile apps and AI automation — with <b className="hl hl--yellow">fixed prices</b> and <b className="hl hl--mint">full code ownership</b>.
           </p>
           <div className="hero__actions rise" style={{ '--d': '.32s' } as React.CSSProperties}>
             <button type="button" onClick={() => go('#offers')} className="btn-primary">
@@ -63,9 +68,11 @@ export default function Hero({
               See real products <Arrow down />
             </button>
           </div>
-          <p className="hero__micro rise" style={{ '--d': '.38s' } as React.CSSProperties}>
-            Fixed scope · Live preview before final payment · Reply in one business day
-          </p>
+          <ul className="hero__meta rise" style={{ '--d': '.38s' } as React.CSSProperties} aria-label="How projects run">
+            {([['Fixed scope', 'doc', 'blue'], ['Preview first', 'eye', 'mint'], ['24h reply', 'clock', 'coral']] as [string, DoodleName, Tone][]).map(([label, icon, tone]) => (
+              <li key={label}><Tile name={icon} tone={tone} size={24} /><span>{label}</span></li>
+            ))}
+          </ul>
         </div>
 
         <div className="hero-showcase" aria-label="Product capabilities">
@@ -107,16 +114,19 @@ export default function Hero({
             </div>
           </ProductCard>
         </div>
-        <p className="hero__swipe">Swipe to explore <Arrow /></p>
+        <p className="hero__swipe">Swipe <Arrow /></p>
 
-        <dl className="hero-proof" data-reveal>
-          {[
-            ['5–14 days', 'Typical first release'],
-            ['50 / 50', 'Start / preview approval'],
-            ['100%', 'Code and account ownership'],
-            ['30 days', 'Post-launch defect support'],
-          ].map(([value, label]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+        <dl className="hero-stats" data-reveal>
+          {([
+            ['5–14 days', 'First release', 'clock', 'blue'],
+            ['50 / 50', 'Payment split', 'wallet', 'yellow'],
+            ['100%', 'Ownership', 'key', 'mint'],
+            ['30 days', 'Free fixes', 'shield', 'coral'],
+          ] as [string, string, DoodleName, Tone][]).map(([value, label, icon, tone]) => (
+            <div className="stat" key={label}>
+              <Tile name={icon} tone={tone} size={40} />
+              <div><dd>{value}</dd><dt>{label}</dt></div>
+            </div>
           ))}
         </dl>
       </div>
@@ -150,8 +160,8 @@ function SplitLine({ text, delay, className = '' }: { text: string; delay: numbe
   return (
     <span className={`block ${className}`} aria-hidden style={{ '--d': `${delay}s` } as React.CSSProperties}>
       {text.split(' ').map((word, wi, words) => (
-        <span className="inline-block whitespace-nowrap" key={word}>
-          {Array.from(word).map((char) => <span className="split-char" style={{ '--ci': index++ } as React.CSSProperties} key={index}>{char}</span>)}
+        <span className="inline-block whitespace-nowrap" key={`${wi}-${word}`}>
+          {Array.from(word).map((char, ci) => <span className="split-char" style={{ '--ci': index++ } as React.CSSProperties} key={`${wi}-${ci}`}>{char}</span>)}
           {wi < words.length - 1 ? '\u00a0' : null}
         </span>
       ))}

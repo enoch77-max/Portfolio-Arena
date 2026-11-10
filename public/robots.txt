@@ -13,3 +13,8 @@ Sitemap: https://rymthos.dev/sitemap.xml
 # Content Negotiation: Send "Accept: text/markdown" to receive pure markdown on any URL.
 # RFC 9727 API Catalog: https://rymthos.dev/.well-known/api-catalog
 # OpenAPI 3.1 Specification: https://rymthos.dev/api/openapi.json
+
+# Editorial feed and verified citation facts
+# RSS: https://rymthos.dev/feed.xml
+# Press kit: https://rymthos.dev/press-kit.md
+# Content index: https://rymthos.dev/.well-known/content-index.json
